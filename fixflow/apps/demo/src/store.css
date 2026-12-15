@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #17202a;
+  background: #f6f7f9;
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background: white;
+  border-bottom: 1px solid #dce2e8;
+}
+header b {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+header b:before {
+  content: "D";
+  display: inline-block;
+  text-align: center;
+  width: 33px;
+  margin-right: 9px;
+  border-radius: 10px;
+  color: #fff;
+  background: #175c4e;
+}
+small {
+  font-size: 13px;
+  color: #57706c;
+}
+main {
+  width: min(920px, 90%);
+  margin: 6vh auto 120px;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -1.3px;
+  margin: 0 0 22px;
+}
+h2 {
+  font-size: 19px;
+  margin: 0 0 18px;
+  letter-spacing: -0.5px;
+}
+section {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+article,
+aside {
+  padding: 26px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #dde4e9;
+}
+aside {
+  margin-top: 20px;
+  background: #edf6f2;
+  border-color: #cde3d7;
+}
+aside h2 {
+  margin-bottom: 6px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.item svg {
+  border-radius: 14px;
+  width: 110px;
+  background: #e9eeef;
+  flex-shrink: 0;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+.line {
+  padding-top: 15px;
+  border-top: 1px solid #dfe6e8;
+}
+button,
+input {
+  border-radius: 9px;
+  padding: 13px;
+  font: inherit;
+}
+input {
+  width: 100%;
+  border: 1px solid #cdd6da;
+  margin-top: 6px;
+}
+button {
+  cursor: pointer;
+  width: 100%;
+  background: #145b4e;
+  color: white;
+  font-weight: 650;
+  border: 0;
+}
+button:hover {
+  background: #16453e;
+}
+button:disabled {
+  opacity: 0.7;
+}
+a {
+  color: #145b4e;
+  font-weight: 600;
+}
+#result:not(:empty) {
+  margin-top: 15px;
+  color: #9f331c;
+  background: #fff0ec;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+p {
+  color: #56626c;
+  margin: 5px 0;
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+#setup {
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  section {
+    grid-template-columns: 100%;
+  }
+  article,
+  aside {
+    padding: 18px;
+  }
+  main {
+    margin-top: 20px;
+  }
+  .item svg {
+    width: 88px;
+  }
+}

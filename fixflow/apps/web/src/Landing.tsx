@@ -241,9 +241,9 @@ export default function Landing() {
           <span className="eyebrow">Documentation</span>
           <h2>Install the reporting widget</h2>
           <p>
-            Planned integration · Register your website origin, then paste the
-            project snippet before the closing body tag. A public key identifies
-            the project and grants no read access.
+            Register your website origin, then paste the project snippet before
+            the closing body tag. A public key identifies the project and grants
+            no read access.
           </p>
           <Snippet />
         </section>
@@ -277,7 +277,7 @@ export default function Landing() {
             ],
             [
               "Can I install the widget today?",
-              "The snippet illustrates the planned integration. This preview does not collect website data.",
+              "Yes. Create a private project, add your website origin and copy the script from Integration. Reporters can review the diagnostics before sending.",
             ],
           ].map(([q, a]) => (
             <details key={q}>

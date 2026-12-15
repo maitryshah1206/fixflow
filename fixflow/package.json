@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run dev -w web\" \"npm run dev -w api\" \"npm run dev -w demo\"",
+    "predev": "npm run build -w widget",
+    "dev:widget": "npm run build -w widget -- --watch",
+    "pretest:e2e": "npm run build -w widget",
     "build": "npm run build --workspaces --if-present",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

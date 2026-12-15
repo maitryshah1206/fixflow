@@ -9,6 +9,7 @@ export type Project = {
   _count: { bugs: number };
 };
 export type Ticket = {
+  context?: { evidence: import("@fixflow/shared/privacy").Evidence } | null;
   projectId: string;
   id: string;
   number: number;
@@ -70,8 +71,8 @@ export async function listIssues(project: Project) {
         status: displayStatus(t.status),
         category: t.category,
         project: project.name,
-        browser: "Not captured",
-        path: "Not captured",
+        browser: t.context?.evidence.browser ?? "Not captured",
+        path: t.context?.evidence.path ?? "Not captured",
         error: "",
         created: Date.parse(t.createdAt),
         updated: Date.parse(t.updatedAt),

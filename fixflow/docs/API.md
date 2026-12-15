@@ -1,6 +1,6 @@
-# Phase 2 HTTP API
+# FixFlow HTTP API
 
-The Express base is http://localhost:4000. Vite proxies browser calls under /api and removes that prefix. GET /health returns service and status without accessing PostgreSQL. Protected routes require the opaque session cookie. Write requests use the exact configured browser Origin and X-FixFlow header set to 1. Use application/json for bodies. The JSON limit is 32 KB.
+The Express base is http://localhost:4000. Vite proxies browser calls under /api and removes that prefix. GET /health returns service and status without accessing PostgreSQL. Protected routes require the opaque session cookie. Private write requests use the exact configured browser Origin and X-FixFlow header set to 1. Use application/json for bodies. The private JSON limit is 32 KB.
 
 ## Accounts
 
@@ -46,4 +46,31 @@ GET /bugs/:id includes comments, history and selected author fields. PATCH /bugs
 
 Errors use an error string. Expect 400 for invalid data, 401 for missing or expired session, 403 for a denied write or insufficient role, 404 for inaccessible or absent records, 409 for conflicts, 413 for oversized payloads, 429 for account rate limits and 503 for unavailable services.
 
-The widget script, public reporting, AI retry and issue relations remain future work.
+## Public reporting
+
+GET /widget.js serves the classic IIFE bundle with cross-origin script loading enabled. Build the widget first. The API returns 503 if the artifact is unavailable.
+
+OPTIONS and POST /reports/:key require a current UUID widget key and an exact registered browser Origin. OPTIONS returns 204 on success. Allowed cross-origin requests use Content-Type only, without credentials. The Express public router runs before the session guard. POST accepts uncompressed JSON up to 16 KB, requires literal consent true and permits no extra fields.
+
+```json
+{
+  "description": "Checkout did not finish",
+  "consent": true,
+  "context": {
+    "version": 1,
+    "path": "/checkout",
+    "browser": "Chrome 131",
+    "os": "Windows",
+    "width": 1280,
+    "height": 720,
+    "timestamp": "2026-12-15T10:30:00.000Z",
+    "errors": [],
+    "failures": [{ "method": "POST", "route": "/api/checkout", "status": 503 }],
+    "interactions": ["Place order"]
+  }
+}
+```
+
+Optional context.layout contains up to 48 typed rectangles with coordinates normalized to 0–1000. See [WIDGET.md](WIDGET.md) and packages/shared/privacy.ts. The server rechecks the project and origin within the write transaction. A successful POST returns 201 with only `{"accepted":true}`. No private issue ID, profile, cookie or project data is returned. A GET to the submission path has no handler.
+
+The per-minute limits are 90 preflights per client IP, 10 POST attempts per client IP and 60 POST attempts per allowed project. Limits are process-local. Invalid payloads return 400, missing permission 403, oversized JSON 413 and throttled requests 429. The browser can show a generic delivery failure for CORS denials. AI retry and issue relations remain future work.

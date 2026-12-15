@@ -1,6 +1,9 @@
 {
   "name": "@fixflow/shared",
   "private": true,
+  "exports": {
+    "./privacy": "./privacy.ts"
+  },
   "type": "module",
   "scripts": {},
   "dependencies": {

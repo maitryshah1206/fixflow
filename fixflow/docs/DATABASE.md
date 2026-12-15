@@ -23,3 +23,7 @@ The initial migration contains no pg_trgm extension or similarity index. Add the
 The existing migration already covered accounts, roles and issue CRUD. No schema migration was needed. The dedicated Windows cluster uses port 55467, a local application role and a generated database password stored in the ignored .env. Keep that file private and separate from shared project archives. The cluster is for development only. The bootstrap administrator password is generated and discarded. The application role owns the fixflow database.
 
 Protected operations run inside serializable Prisma transactions. Session expiry is checked on access. Sign-in prunes expired sessions for that account. Comments and status changes write activity in the same transaction. Resolving or closing records the first completion time, and reopening resets it. Member removal clears assignments while preserving authorship of existing reports and comments.
+
+## Phase 3
+
+Widget reports use the existing schema. A single transaction creates an anonymous Bug, its version 1 JSONB BugContext and an activity recording reported consent. The server chooses the project from the current key and allowed origin. Priority defaults to 2 and severity to Medium. The first 100 characters of the normalized description form the title. Failed requests suggest API as the initial category. A classified script error without a failed request gives JavaScript. Other reports start as Other. The optional layout is validated geometry stored inside evidence. No file or screenshot binary is stored.

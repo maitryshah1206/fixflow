@@ -17,7 +17,19 @@ export default defineConfig({
         {
           url: baseURL,
           command: "npm run dev -w web -- --port 5191",
-          env: { API_TARGET: "http://localhost:4091" },
+          env: {
+            API_TARGET: "http://localhost:4091",
+            VITE_WIDGET_URL: "http://localhost:4091/widget.js",
+            VITE_DEMO_ORIGIN: "http://localhost:5192",
+          },
+        },
+        {
+          url: "http://localhost:5192",
+          command: "npm run dev -w demo -- --port 5192 --strictPort",
+          env: {
+            VITE_WIDGET_URL: "http://localhost:4091/widget.js",
+            VITE_WEB_ORIGIN: baseURL,
+          },
         },
       ]
     : {

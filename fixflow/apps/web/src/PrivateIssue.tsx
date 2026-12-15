@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TechnicalContext } from "./Evidence";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -243,7 +244,8 @@ export function PrivateIssue({
       </div>
       <h2>{t.title}</h2>
       <p>
-        {displayStatus(t.status)} · Reported by {t.reporter?.name} on{" "}
+        {displayStatus(t.status)} · Reported by{" "}
+        {t.reporter?.name ?? (t.context ? "website visitor" : "unknown")} on{" "}
         {new Date(t.createdAt).toLocaleString()} · Assigned to{" "}
         {t.assignee?.name ?? "nobody"}
       </p>
@@ -276,6 +278,9 @@ export function PrivateIssue({
                 ),
             )}
           </article>
+          {t.context?.evidence.version === 1 && (
+            <TechnicalContext value={t.context.evidence} />
+          )}
           <article>
             <h3 className="row">
               <MessageCircle />

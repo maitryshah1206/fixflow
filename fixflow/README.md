@@ -2,7 +2,7 @@
 
 **Stop chasing bugs. Start fixing them.**
 
-A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 2 provides real accounts, project membership and PostgreSQL-backed issues. A separate local demo still works without a database. AI and automatic capture remain preview features.
+A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 3 adds an embeddable reporter to real accounts, project membership and PostgreSQL-backed issues. A separate local demo still works without a database. AI analysis remains a local preview.
 
 ## Start in Windows PowerShell
 
@@ -20,7 +20,13 @@ For an existing install just run `npm.cmd run dev`. Use `npm.cmd install` when c
 - [Register](http://localhost:5173/register), [log in](http://localhost:5173/login) or [resume a private workspace](http://localhost:5173/workspace)
 - [Web](http://localhost:5173) and [local workspace](http://localhost:5173/app)
 - [API liveness](http://localhost:4000/health)
-- [DemoMart scaffold](http://localhost:5174) for the future host website
+- [DemoMart checkout](http://localhost:5174/checkout) and [widget script](http://localhost:4000/widget.js)
+
+## Report a real issue from DemoMart
+
+Use a private test project. Open Integration, allow the DemoMart origin and choose Open DemoMart. Select Place order to simulate HTTP 503, then Report a bug. Review the redacted diagnostics and check consent before sending. Open Issues in FixFlow to inspect the new report. Launching directly without a linked project displays setup instructions.
+
+[Widget installation and privacy guide](docs/WIDGET.md) · npm run dev builds the script at startup. Use npm run dev:widget for automatic rebuilds while editing the widget. No AI key or extra database migration is required.
 
 ## Two-minute demo walkthrough
 

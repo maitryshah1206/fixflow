@@ -16,7 +16,7 @@ The default test commands skip PostgreSQL-only scenarios. To include them on Win
 .\\scripts\\test-postgres.ps1
 ```
 
-The script initializes a temporary cluster on 127.0.0.1 port 55468, overrides DATABASE_URL for the test process, applies the migration, runs the seed twice, enables FIXFLOW_DB_TESTS=1, runs Vitest and Playwright, stops the server and removes its temporary data. Pass -Bin to select another PostgreSQL bin directory. The browser suite starts dedicated servers on 4091 and 5191. The regular development ports remain independent.
+The script initializes a temporary cluster on 127.0.0.1 port 55468, overrides DATABASE_URL for the test process, applies the migration, runs the seed twice, enables FIXFLOW_DB_TESTS=1, runs Vitest and Playwright, stops the server and removes its temporary data. Pass -Bin to select another PostgreSQL bin directory. The browser suite starts dedicated servers on 4091, 5191 and 5192. The regular development ports remain independent.
 
 For Linux CI, use a disposable PostgreSQL database, set DATABASE_URL and FIXFLOW_DB_TESTS=1, migrate, seed and install Chromium using npx playwright install --with-deps chromium. The workflows use a PostgreSQL service. Do not enable this flag against a shared or production database. Tests create synthetic records.
 
@@ -26,6 +26,12 @@ For Linux CI, use a disposable PostgreSQL database, set DATABASE_URL and FIXFLOW
 - Playwright passed four Edge flows. Three exercise sample views and mobile navigation. The fourth uses two separate browser contexts to register, persist sessions, create a project, add a member, assign and edit a ticket, resolve it, discuss it, sign in again, delete records and verify revocation.
 - Prisma generation and validation, repeat seed, lint, strict type checking and all builds passed locally. Hosted CI has not run.
 
+## Phase 3 results on Windows
+
+All 21 Vitest tests and five Playwright Edge scenarios passed on an isolated PostgreSQL 18 run. Tests in apps/widget/src/privacy.test.ts verify safe path, device and error classification, sensitive input rejection and buffer bounds. apps/api/src/reports.test.ts covers strict payloads, preflight, exact origin matching, consent, rate and size limits, redacted persistence, private read protection and revocation.
+
+The additional e2e/widget.spec.ts flow registered a test account, linked DemoMart, triggered HTTP 503 and checked the private ticket. It checked that no submission occurred before consent, no cookies or referrer accompanied the report and no synthetic gift note, query value or raw error detail appeared in the payload. It exercised masked layout removal, XHR capture, mobile delivery failure and host usability after cancellation. Browser screenshots are local ignored test artifacts.
+
 ## Future coverage
 
-Test widget consent, rate limits, origin checks, request metadata redaction, AI retries, duplicate ordering, concurrent edits, assistive technology and the complete DemoMart reporting path.
+Test production proxy behavior, AI retries, duplicate ordering, concurrent edits, assistive technology and the complete DemoMart reporting path.

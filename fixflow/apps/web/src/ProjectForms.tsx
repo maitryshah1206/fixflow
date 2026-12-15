@@ -18,7 +18,7 @@ export function ProjectForm({ run, project }: { run: Run; project?: Project }) {
       </h3>
       <p>
         {project
-          ? "Enter one allowed website origin per line. Widget submissions will be enabled in Phase 3."
+          ? "Enter one allowed website origin per line. Removing a website blocks new reports immediately."
           : "Start with a name. You can configure allowed websites and invite registered users later."}
       </p>
       <form

@@ -36,6 +36,7 @@ import {
 import { ProjectForm, Projects, type Run } from "./ProjectForms";
 import { PrivateIssue, Editor } from "./PrivateIssue";
 import "./private.css";
+const demoOrigin = import.meta.env.VITE_DEMO_ORIGIN || "http://localhost:5174";
 const menu = [
   "Dashboard",
   "Projects",
@@ -133,7 +134,8 @@ export default function PrivateWorkspace() {
         setSearch("");
         navigate(redirect(result.id));
       }
-      await client.invalidateQueries({ queryKey: ["private"] });
+      if (path !== "/projects" || method !== "POST")
+        await client.invalidateQueries({ queryKey: ["private"] });
       return true;
     } catch (error) {
       setMessage(
@@ -331,8 +333,8 @@ export default function PrivateWorkspace() {
             <article>
               <h3>Widget installation</h3>
               <p>
-                This public identifier grants no read access. Widget delivery is
-                planned for Phase 3.
+                Add your website origin in Projects, then paste this script into
+                the page. The public key only identifies incoming reports.
               </p>
               <Snippet widgetKey={project.widgetKey} />
               <p>
@@ -354,6 +356,37 @@ export default function PrivateWorkspace() {
                   Rotate widget key
                 </Button>
               )}
+              <div className="widget-test">
+                <h3>Try a failed checkout</h3>
+                <p>
+                  DemoMart simulates a checkout failure. Submit a test report
+                  from its widget, then open Issues to see the saved evidence.
+                </p>
+                {project.origins.includes(demoOrigin) ? (
+                  <Button asChild>
+                    <a
+                      target="_blank"
+                      rel="noreferrer"
+                      href={demoOrigin + "/checkout#" + project.widgetKey}
+                    >
+                      Open DemoMart ↗
+                    </a>
+                  </Button>
+                ) : owner ? (
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      void run("/projects/" + project.id, "PATCH", {
+                        origins: [...project.origins, demoOrigin],
+                      })
+                    }
+                  >
+                    Allow {demoOrigin}
+                  </Button>
+                ) : (
+                  <p>Ask the owner to allow {demoOrigin} first.</p>
+                )}
+              </div>
             </article>
           ) : page === 5 ? (
             <article>

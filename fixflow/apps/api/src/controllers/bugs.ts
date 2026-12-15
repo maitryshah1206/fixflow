@@ -20,6 +20,7 @@ const create = z.strictObject({
 const change = create.partial().refine((v) => Object.keys(v).length > 0);
 const person = { select: { id: true, name: true } };
 const include = {
+  context: { select: { evidence: true } },
   reporter: person,
   assignee: person,
   comments: { include: { author: person }, orderBy: { createdAt: "asc" } },
@@ -72,7 +73,11 @@ bugs.get(
       orderBy: { number: "desc" },
       skip: (page - 1) * size,
       take: size,
-      include: { assignee: person, reporter: person },
+      include: {
+        assignee: person,
+        reporter: person,
+        context: { select: { evidence: true } },
+      },
     });
     return { items, total, page, size };
   }),

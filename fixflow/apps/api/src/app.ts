@@ -1,5 +1,6 @@
 import express from "express";
 import { routes } from "./routes/index.js";
+import { publicRoutes } from "./controllers/reports.js";
 import { HttpError } from "./middleware/session.js";
 import { ZodError } from "zod";
 import type { ErrorRequestHandler } from "express";
@@ -30,6 +31,7 @@ const failures: ErrorRequestHandler = (err, _req, res, next) => {
 };
 export const app = express()
   .disable("x-powered-by")
+  .use(publicRoutes)
   .use(express.json({ limit: "32kb" }))
   .use(routes)
   .use(failures);

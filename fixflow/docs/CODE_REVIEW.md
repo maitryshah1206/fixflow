@@ -23,3 +23,12 @@ Do not accept real user data in the local demo. Local storage is editable, share
 Review cookie domains, origins, CSRF, session expiry, privacy redaction, attachment retention, model quotas, database indexes and error logging before release. Similarity uses only local category or path matches. Production relevance and accessibility have not been audited.
 
 Build output contains non-blocking Rollup warnings about annotations in Zod dependency comments. The installed ESLint 9 line was flagged as deprecated by npm. Schedule a tooling upgrade with compatible TypeScript lint packages.
+
+## Phase 3 review
+
+- The first rapid setup flow revealed a redundant cache refresh after project creation. The next action could be ignored while the earlier request was finishing. Removed the redundant refresh and disabled the allow-origin button during writes.
+- The demo application and diagnostic preview can both display the same action. The browser regression test selects the actual checkout button by role. The latest test run passed.
+- Widget metadata is untrusted even after the client has filtered it. The server validates a closed schema, masks routes again, rechecks the project at write time and never returns private ticket data. The web view renders text and validated geometry.
+- A mask is more conservative than capturing raw DOM pixels. The resulting screenshot is schematic and cannot show exact colors or text clipping. Reviewers should treat it as a layout hint.
+- Origin allowlisting and rate limits are abuse controls for a public endpoint. The public key does not establish reporter identity. Limit counters are per process. Private facts can still be typed into free text, so host privacy notices, retention decisions and moderation remain release considerations.
+- The application observes Fetch and XMLHttpRequest calls made after initialization. Host code that replaces these APIs or cached their earlier references may reduce coverage. Only Edge was exercised locally.

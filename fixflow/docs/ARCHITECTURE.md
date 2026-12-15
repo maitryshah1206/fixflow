@@ -14,6 +14,14 @@ React Router keeps two workspaces separate. The landing page links to both. Shar
 
 The /app routes use data.ts and fixflow.sample.v1 in local storage. Browser fixtures come from packages/shared/data.ts. Reset affects these examples only. Database seeding imports the same fixture source but does not authenticate a demo user. No private records are copied into the demo.
 
+## Widget flow
+
+A Vite library build emits one JavaScript IIFE for third-party pages. It reads the script URL and public project key from the current script. Shadow DOM isolates styles and a native dialog provides keyboard handling. Fetch and XMLHttpRequest observers preserve the host response and retain only normalized failure metadata. The shared privacy module contains the approved vocabulary and public data types.
+
+The widget holds bounded diagnostic arrays in memory. A frozen preview, an optional layout sketch and explicit consent precede submission. The API validates the public contract independently, applies origin checks and throttling, then creates a Bug, BugContext JSONB evidence and a BugActivity row together. Only the existing authenticated API returns ticket data. The integration guide is in WIDGET.md.
+
+The checkout simulation is a DemoMart Vite dev and preview middleware. For a static deployment a host function must supply the simulated HTTP 503. The full catalog, cart and reset remain Phase 5 work.
+
 ## Next boundaries
 
-The widget will submit reviewed, minimized evidence to a separate public write endpoint with origin and rate controls. It must have no private read access. Save reports before attempting model calls. Later steps include structured AI output, bounded retries, normalized error signatures and project-scoped pg_trgm suggestions.
+Phase 4 should analyze a minimized subset of persisted evidence, preserve the original ticket on model failure and validate structured responses. Use normalized error signatures and project-scoped pg_trgm candidates for suggested links.

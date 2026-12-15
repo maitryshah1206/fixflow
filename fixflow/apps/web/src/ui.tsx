@@ -38,7 +38,9 @@ export function Snippet({
 }) {
   const [state, set] = useState("Copy snippet");
   const code =
-    '<script src="http://localhost:4000/widget.js"\n  data-project-key="' +
+    '<script defer crossorigin="anonymous" referrerpolicy="no-referrer"\n  src="' +
+    (import.meta.env.VITE_WIDGET_URL || "http://localhost:4000/widget.js") +
+    '"\n  data-project-key="' +
     (widgetKey ?? "demo_" + project.toLowerCase().replace(" ", "_")) +
     '"></script>';
   return (
@@ -62,7 +64,11 @@ export function Snippet({
         </Button>
       </div>
       <pre>{code}</pre>
-      <small>Example only · Widget delivery is planned for Phase 3.</small>
+      <small>
+        {widgetKey
+          ? "Use only on a website listed in allowed origins."
+          : "Example only · Get a working snippet from your private project."}
+      </small>
     </div>
   );
 }

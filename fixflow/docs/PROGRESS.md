@@ -21,17 +21,24 @@
 - [x] Private dashboard, search, filtering and analytics. Separate local demo preserved
 - [x] Isolated PostgreSQL integration checks, two-account browser test and CI configuration
 
+## Completed for Phase 3
+
+- [x] Embeddable IIFE, Shadow DOM, keyboard-accessible dialog, feedback and retry
+- [x] Redacted browser, screen, path, error, Fetch, XHR and interaction evidence with bounded history
+- [x] Consent, review and optional removable masked layout preview. Raw screenshot capture is intentionally excluded.
+- [x] Origin-restricted public write route, body limits, validation, rate limiting and atomic issue creation
+- [x] Integration setup, DemoMart checkout simulation and private evidence display
+- [x] Widget privacy tests, public endpoint checks and desktop and mobile Edge flow
+
 ## In progress
 
-- [ ] Widget has a Shadow DOM library scaffold. DemoMart has a local entry page.
 - [ ] Analysis has a Zod contract and template output. Related tickets use local category or path matches.
 - [ ] Browser coverage includes desktop and mobile Edge. Complete the accessibility and cross-browser review.
 
 ## Pending
 
-- [ ] Phase 3 · Script delivery, consent, redacted metadata, optional screenshots, public reporting and limits
 - [ ] Phase 4 · Backend OpenAI adapter, validation, quotas, retries, pg_trgm scoring and manual relations
-- [ ] Phase 5 · Expand analytics with widget evidence, build DemoMart shopping flow, simulated failures and widget walkthrough
+- [ ] Phase 5 · Expand analytics with widget evidence, expand DemoMart into a catalog and cart with more failures and demo reset
 - [ ] Phase 6 · Full regression, privacy, accessibility and responsive review
 - [ ] Phase 7 · Run hosted CI, obtain authorization for staging, verify deployment and rehearse submission
 

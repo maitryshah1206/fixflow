@@ -43,3 +43,23 @@ Final local checks passed for Prisma generation and validation, migrations, repe
 ## Document, ship preparation and automate
 
 Updated README, contributor guidance, API, architecture, database, review, testing, progress and deployment notes. Enabled database tests in both workflow layouts. No hosted CI or deployment was performed. Phase 3 will implement the public widget flow. Email verification, recovery and hosted cookie testing remain release tasks.
+
+## 15 December 2026 · Phase 3 · Understand and plan
+
+Reviewed the previous journal, contribution rules, existing widget scaffold, origin model and private issue API. Chose bounded, in-memory diagnostics, a frozen preview and a masked layout made of safe shapes. Reused BugContext and the existing project allowlist. No migration or paid service was required.
+
+## Build · Reporter and public ingestion
+
+Created packages/shared/privacy.ts, apps/widget/src/capture.ts and surface.ts and replaced the widget entry. Added publicRoutes in apps/api/src/controllers/reports.ts before the private session middleware. The API serves the built script, validates the approved origin and consent, checks size and rates and writes a Bug, BugContext and BugActivity in a transaction. The client uses a native dialog, an explicit checkbox and a credential-free request.
+
+Updated the private Integration and issue screens, shared installation snippet, report list data and dashboard context. Added a small DemoMart checkout in apps/demo and simulated POST failure through Vite middleware. The real project key comes from Integration. Local demo fixtures remain isolated.
+
+## Test and review
+
+Added widget privacy tests, Supertest coverage for the public route and e2e/widget.spec.ts using a separate DemoMart server on 5192. Fixed an ignored rapid allow-origin click and an ambiguous browser locator. Restarted the existing DemoMart process to pick up its new middleware. Confirmed the normal local widget script returned HTTP 200 and the simulated checkout returned 503. Reviewed screenshots of the modal and private ticket.
+
+The disposable PostgreSQL run migrated and seeded twice, passed 21 Vitest tests and five Edge flows, then stopped and removed the test instance. ESLint, strict TypeScript, the production builds and importing the compiled API succeeded. The widget bundle measured 12.53 kB, 6.01 kB gzip in Vite. Existing pg and Rollup dependency warnings remain.
+
+## Document, ship preparation and automate
+
+Added WIDGET.md and updated README, API, architecture, database, release, progress, review, testing and contributor guidance. npm run dev and npm run test:e2e build the script first. Existing workflow commands include the new checks. No remote CI or deployment was run. Phase 4 is structured AI analysis and same-project duplicate suggestions.
