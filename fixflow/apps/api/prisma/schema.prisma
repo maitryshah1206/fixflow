@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  Open
+  InProgress
+  InReview
+  Resolved
+  Closed
+  Reopened
+}
+
+enum Severity {
+  Critical
+  High
+  Medium
+  Low
+}
+
+enum Role {
+  Owner
+  Member
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String?
+  sessions     Session[]
+  memberships  ProjectMember[]
+  reports      Bug[]           @relation("reports")
+  assignments  Bug[]           @relation("assignments")
+  comments     Comment[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Project {
+  id        String          @id @default(cuid())
+  name      String
+  widgetKey String          @unique @default(uuid())
+  origins   String[]
+  members   ProjectMember[]
+  bugs      Bug[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+}
+
+model ProjectMember {
+  userId    String
+  projectId String
+  role      Role     @default(Member)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, projectId])
+  @@index([projectId])
+}
+
+model Bug {
+  id          String        @id @default(cuid())
+  number      Int           @unique @default(autoincrement())
+  title       String
+  description String
+  projectId   String
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  severity    Severity
+  priority    Int           @default(2)
+  category    String
+  status      Status        @default(Open)
+  reporterId  String?
+  reporter    User?         @relation("reports", fields: [reporterId], references: [id])
+  assigneeId  String?
+  assignee    User?         @relation("assignments", fields: [assigneeId], references: [id])
+  signature   String?
+  steps       String[]
+  expected    String?
+  actual      String?
+  resolution  String?
+  resolvedAt  DateTime?
+  context     BugContext?
+  analysis    AIAnalysis?
+  comments    Comment[]
+  history     BugActivity[]
+  outgoing    BugRelation[] @relation("source")
+  incoming    BugRelation[] @relation("target")
+  attachments Attachment[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([projectId, status, createdAt])
+  @@index([projectId, signature])
+}
+
+model BugContext {
+  bugId     String   @id
+  bug       Bug      @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  evidence  Json     @db.JsonB
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AIAnalysis {
+  bugId     String   @id
+  bug       Bug      @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  mode      String
+  result    Json     @db.JsonB
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  bugId     String
+  bug       Bug      @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([bugId, createdAt])
+}
+
+model BugActivity {
+  id        String   @id @default(cuid())
+  bugId     String
+  bug       Bug      @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  event     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([bugId, createdAt])
+}
+
+model BugRelation {
+  fromId    String
+  toId      String
+  source    Bug      @relation("source", fields: [fromId], references: [id], onDelete: Cascade)
+  target    Bug      @relation("target", fields: [toId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([fromId, toId])
+  @@index([toId])
+}
+
+model Attachment {
+  id        String   @id @default(cuid())
+  bugId     String
+  bug       Bug      @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  objectKey String   @unique
+  mime      String
+  bytes     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([bugId])
+}
