@@ -29,6 +29,7 @@ it("only accepts explicit consent, fixed classifications and bounded metadata", 
     { ...body, description: "email@example.test" },
     { ...body, headers: {} },
     ...[
+      { source: "demomart" },
       { errors: ["unfiltered message"] },
       { interactions: ["private label"] },
       { interactions: Array(9).fill("Link") },

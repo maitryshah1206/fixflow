@@ -14,6 +14,7 @@ export default defineConfig({
           command: "npm run dev -w api",
           env: {
             PORT: "4091",
+            DEMOMART_ORIGIN: "http://localhost:5192",
             WEB_ORIGIN: baseURL,
             AI_MODE: "mock",
             OPENAI_API_KEY: "",

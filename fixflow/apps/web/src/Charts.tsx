@@ -1,3 +1,5 @@
+import { summarize } from "./analytics";
+import { Link } from "react-router-dom";
 import {
   ResponsiveContainer,
   LineChart,
@@ -10,7 +12,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
-import { day, metrics, type Issue } from "./data";
+import { metrics, type Issue } from "./data";
 import { Bug, CircleDot, CheckCircle2, AlertOctagon } from "lucide-react";
 import { useState } from "react";
 const colors = [
@@ -30,10 +32,22 @@ function Distribution({
   field: "browser" | "category" | "severity" | "path";
   title: string;
 }) {
+  rows = rows.filter((b) => b[field] && b[field] !== "Not captured");
+  if (!rows.length)
+    return (
+      <article>
+        <h3>{title}</h3>No captured data.
+      </article>
+    );
   const data = Array.from(new Set(rows.map((b) => b[field])), (name) => ({
     name,
     value: rows.filter((b) => b[field] === name).length,
   })).sort((a, b) => b.value - a.value);
+  if (data.length > 6)
+    data.splice(5, data.length - 5, {
+      name: "Remaining (" + (data.length - 5) + ")",
+      value: data.slice(5).reduce((n, v) => n + v.value, 0),
+    });
   return (
     <article>
       <h3>{title}</h3>
@@ -71,54 +85,73 @@ function Distribution({
 export function Charts({
   rows,
   full = false,
+  base,
 }: {
   rows: Issue[];
   full?: boolean;
+  base?: string;
 }) {
   const [days, set] = useState(full ? 30 : 7);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const start = +today - (days - 1) * day;
-  const selected = rows.filter((b) => b.created >= start);
-  const closed = selected.filter((b) => b.resolved);
-  const data = Array.from({ length: days }, (_, i) => {
-    const t = start + i * day;
-    const count = (n: number) => n >= t && n < t + day;
-    return {
-      date: new Date(t).toLocaleDateString(
-        "en-US",
-        days === 7 ? { weekday: "short" } : { month: "short", day: "numeric" },
-      ),
-      Reported: rows.filter((b) => count(b.created)).length,
-      Resolved: rows.filter((b) => count(b.resolved ?? 0)).length,
-    };
-  });
+  const [source, choose] = useState("all");
+  const { selected, closed, data, average, failures } = summarize(
+    rows,
+    days,
+    source,
+  );
   return (
     <>
       {full ? (
-        <div className="row spread mb-4 flex-wrap">
-          <span>
-            Average resolution ·{" "}
-            {closed.length
-              ? (
-                  closed.reduce((v, b) => v + (b.resolved! - b.created), 0) /
-                  closed.length /
-                  3600000
-                ).toFixed(1) + " hours"
-              : "No resolved reports in this group"}
-          </span>
-          <select
-            aria-label="Date range"
-            value={days}
-            onChange={(e) => set(+e.target.value)}
-          >
-            {[7, 14, 30].map((n) => (
-              <option key={n} value={n}>
-                Last {n} days
-              </option>
+        <>
+          <div className="row spread mb-4 flex-wrap">
+            <span>Reported by creation date · Resolved by resolution date</span>
+            {base && (
+              <select
+                aria-label="Report source"
+                value={source}
+                onChange={(e) => choose(e.target.value)}
+              >
+                <option value="all">All sources</option>
+                <option value="manual">Manual</option>
+                <option value="widget">Other widgets</option>
+                <option value="demomart">DemoMart</option>
+              </select>
+            )}
+            <select
+              aria-label="Date range"
+              value={days}
+              onChange={(e) => set(+e.target.value)}
+            >
+              {[7, 14, 30].map((n) => (
+                <option key={n} value={n}>
+                  Last {n} days
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="stats">
+            {[
+              ["Reports", selected.length],
+              ["Resolved", closed.length],
+              [
+                "Average resolution",
+                average == null
+                  ? "—"
+                  : average < 3600000
+                    ? Math.round(average / 60000) + " min"
+                    : (average / 3600000).toFixed(1) + " h",
+              ],
+              [
+                "With failed requests",
+                selected.filter((b) => b.failures?.length).length,
+              ],
+            ].map(([label, value]) => (
+              <article key={label}>
+                {label}
+                <strong>{value}</strong>
+              </article>
             ))}
-          </select>
-        </div>
+          </div>
+        </>
       ) : (
         <div className="stats">
           {metrics(rows).map((v, i) => {
@@ -178,7 +211,7 @@ export function Charts({
                   key={k}
                   type="monotone"
                   dataKey={k}
-                  dot={false}
+                  dot={full ? { r: 2 } : false}
                   stroke={colors[i]}
                   strokeWidth={3}
                 />
@@ -205,6 +238,32 @@ export function Charts({
                     title={["Severity", "Browsers", "Most affected pages"][i]}
                   />
                 ))}
+                <article>
+                  <h3>Failed requests</h3>
+                  <p className="mb-3 text-sm">
+                    Distinct reports per request ·{" "}
+                    {selected.filter((b) => b.errors?.length).length} reports
+                    with JS errors
+                  </p>
+                  {!failures.length
+                    ? "No failed requests captured."
+                    : failures.map(([label, bugs]) => (
+                        <details className="my-3 break-all" key={label}>
+                          <summary className="cursor-pointer">
+                            {label} ({bugs.length})
+                          </summary>
+                          {bugs.map((b) => (
+                            <Link
+                              key={b.id}
+                              className="textlink block py-1"
+                              to={base + "/issues/" + b.recordId}
+                            >
+                              {b.id} · {b.title}
+                            </Link>
+                          ))}
+                        </details>
+                      ))}
+                </article>
               </>
             )}
           </>

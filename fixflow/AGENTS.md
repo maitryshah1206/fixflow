@@ -11,3 +11,7 @@ Read README.md, docs/PROGRESS.md and the latest docs/CODEX_JOURNAL.md entry firs
 - Add regression tests alongside changes. Update docs/PROGRESS.md and docs/CODEX_JOURNAL.md after meaningful phases with real evidence and remaining gaps. Keep both workflow paths aligned while fixflow is nested in the parent repository.
 - Read docs/WIDGET.md before editing the public reporter. Run npm run build -w widget or npm run dev:widget. Keep the widget a dependency-light classic script. Preserve the fixed diagnostic vocabulary and independent server validation. Do not send host text, raw screenshots, request contents or identifying values. The public router must remain write-only for reports.
 - Review docs/AI_AND_DUPLICATES.md before changing analysis or matching. Keep explicit live mode and member confirmation, schema validation, authenticated read and write checks and per-project scoping. Never send private fixture data to a live provider during tests. Preserve the migration's pg_trgm indexes and the shared signature algorithm.
+
+## Phase 5
+
+Keep DemoMart state tab-scoped and use synthetic data. See docs/DEMOMART.md. Preserve the public origin allowlist, owner check, reviewed revision and project/source constraints on cleanup. Only run reset tests against disposable PostgreSQL. Do not backfill source from ticket titles or paths.

@@ -82,3 +82,7 @@ GET /bugs/:id includes analysis (nullable), analysisMode, candidates and links. 
 POST /bugs/:id/analyze is member-only. Send `{"mode":"mock"}` for local templates. A live request uses mode openai and updatedAt copied from the latest bug response. The server checks the configured mode, caller access and report version. Successful output is stored and returned with HTTP 200. Repeat the action to retry. Conflicts return 409, usage limits 429 and unusable provider responses 502. Existing report fields are never replaced by suggestions.
 
 POST /bugs/:id/relations accepts either targetId (the other internal ID) or number (the numeric part of FIX-42). DELETE /bugs/:id/relations/:targetId removes the connection. Responses include a linked boolean. Only current members may link two different issues inside one project. Reversed links represent the same pair. Existing pairs return 409 on repeated creation. Candidates are capped at three and contain id, number, title, status, similarity and signatureMatch.
+
+## Owner-only DemoMart cleanup
+
+GET /projects/:id/demo-reports returns {items, revision}. Items contain id, number, title and updatedAt in descending number order. POST /projects/:id/demo-reset accepts {confirm: true, revision} with the normal private write headers. It recomputes the snapshot in the authenticated transaction and returns {count}. On 409, refresh and review before submitting again. A fresh empty review deletes zero rows. See [DemoMart](DEMOMART.md).

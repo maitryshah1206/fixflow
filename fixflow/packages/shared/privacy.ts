@@ -86,6 +86,8 @@ export type Block = {
   h: number;
 };
 export type Evidence = {
+  // Set by the server only. The public input schema rejects a supplied source.
+  source?: "demomart" | "widget";
   version: 1;
   path: string;
   browser: string;

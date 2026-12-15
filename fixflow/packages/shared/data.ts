@@ -16,6 +16,9 @@ export const report = z.object({
 });
 export type Issue = {
   recordId?: string;
+  source?: "demomart" | "widget" | "manual";
+  failures?: { method: string; route: string; status: number }[];
+  errors?: string[];
   id: string;
   title: string;
   description: string;

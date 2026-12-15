@@ -81,3 +81,13 @@ Added analysis.test.ts, triage.test.ts and e2e/analysis.spec.ts. The isolated Wi
 ## Document, ship preparation and automate
 
 Updated .env.example, README, AGENTS, API, architecture, database, deployment, testing, review, progress and user stories. Added AI_AND_DUPLICATES.md with the formula, privacy limits and setup. Playwright forces the integration API to mock mode. The existing workflow includes these suites. No remote CI run or deployment. Phase 5 remains the fuller DemoMart and analytics walkthrough.
+
+## 16 December 2026 · Phase 5
+
+**Understand and plan.** Reviewed DemoMart, private issues, analytics and existing sample reset behavior. Separated disposable shop state from persisted project reports to preserve other traffic.
+
+**Build.** Reworked apps/demo/src and the Vite middleware for the six-item shop and four failures. Updated shared evidence, API report and project controllers, web remote adapter, Charts, analytics, PrivateIssue, PrivateWorkspace and DemoReset. Chose origin classification in existing JSONB to avoid relabeling historical records. Added an owner review and revision check.
+
+**Test and review.** The first reset test shared the public limiter and got 429. Isolated it in demo-reset.test.ts. Parallel database suites then encountered a 409 conflict, so vitest.config.ts serializes database suites. Updated Playwright configuration and e2e/widget.spec.ts. Ran two migrations and repeated seeding in disposable PostgreSQL. All 32 Vitest and 7 Edge tests passed, including mobile checkout and the widget-to-analytics-to-reset path. Reviewed storefront, mobile checkout and analytics screenshots. Prisma generation and validation, lint, typecheck and all production builds passed. The pg client still emits a concurrent-query deprecation warning.
+
+**Document, ship preparation and automate.** Updated README, .env.example and the API, architecture, database, review, testing, progress, deployment and widget guides. Added DEMOMART.md. The new checks use existing workflow entry points. No hosted CI, deployment or paid provider request. Phase 6 covers accessibility and broader regression checks.

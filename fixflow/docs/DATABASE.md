@@ -33,3 +33,7 @@ Widget reports use the existing schema. A single transaction creates an anonymou
 The existing signature column stores a SHA-256 fingerprint of normalized failure metadata. The private query compares it alongside text similarity. AIAnalysis stores one current validated result per issue with mock or openai provenance. Edits to title, description, steps, expected or actual behavior invalidate the saved analysis in the edit transaction. A failed provider attempt does not overwrite a previous result.
 
 BugRelation pairs are sorted by internal ID and read in both directions. The existing composite key prevents duplicate canonical pairs. Link and unlink activity is written to both issue histories. The application layer enforces same-project membership and prevents self-links.
+
+## DemoMart provenance
+
+New widget reports store evidence.source in existing BugContext JSONB. The server assigns demomart for the configured exact demo origin and widget otherwise. No migration or backfill is needed. Only matching anonymous tickets in the selected project are eligible for cleanup. Existing foreign key cascades remove dependent records.

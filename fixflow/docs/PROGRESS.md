@@ -1,4 +1,4 @@
-# FixFlow progress · 15 December 2026
+# FixFlow progress · 16 December 2026
 
 ## Completed for Phase 1
 
@@ -37,6 +37,13 @@
 - [x] Local PostgreSQL pg_trgm migration, signature matching and up to three project-scoped candidates
 - [x] Manual issue links, unlinking, activity history, failure and permission tests
 
+## Completed for Phase 5
+
+- [x] Six illustrated products, filtering, detail pages, bag, coupon, delivery and simulated checkout
+- [x] Four controlled failures and independent shop and owner-reviewed report resets
+- [x] Source and date filters, resolution timing, failed request drill-down and browser verification
+- [x] Isolated PostgreSQL tests and mobile purchase walkthrough
+
 ## In progress
 
 - [ ] Live provider verification is pending explicit authorization for a paid request. Offline provider doubles passed.
@@ -44,7 +51,6 @@
 
 ## Pending
 
-- [ ] Phase 5 · Expand analytics with widget evidence, expand DemoMart into a catalog and cart with more failures and demo reset
 - [ ] Phase 6 · Full regression, privacy, accessibility and responsive review
 - [ ] Phase 7 · Run hosted CI, obtain authorization for staging, verify deployment and rehearse submission
 

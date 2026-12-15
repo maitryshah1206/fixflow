@@ -246,8 +246,13 @@ export function PrivateIssue({
       <h2>{t.title}</h2>
       <p>
         {displayStatus(t.status)} · Reported by{" "}
-        {t.reporter?.name ?? (t.context ? "website visitor" : "unknown")} on{" "}
-        {new Date(t.createdAt).toLocaleString()} · Assigned to{" "}
+        {t.reporter?.name ??
+          (t.context?.evidence.source === "demomart"
+            ? "DemoMart visitor"
+            : t.context
+              ? "website visitor"
+              : "unknown")}{" "}
+        on {new Date(t.createdAt).toLocaleString()} · Assigned to{" "}
         {t.assignee?.name ?? "nobody"}
       </p>
       <div className="detail">

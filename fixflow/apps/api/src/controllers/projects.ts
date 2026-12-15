@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { authenticated, HttpError, profile } from "../middleware/session.js";
@@ -153,3 +153,43 @@ projects.delete(
     return result;
   }),
 );
+
+// Only server-marked DemoMart reports are eligible. Recompute the reviewed
+// snapshot inside the same serializable transaction as the deletion.
+function demoReset(commit: boolean) {
+  return authenticated(async (tx, user, req) => {
+    const projectId = String(req.params.id);
+    await membership(tx, user.id, projectId, true);
+    const where: Prisma.BugWhereInput = {
+      projectId,
+      reporterId: null,
+      context: { is: { evidence: { path: ["source"], equals: "demomart" } } },
+    };
+    const items = await tx.bug.findMany({
+      where,
+      select: { id: true, number: true, title: true, updatedAt: true },
+      orderBy: { number: "desc" },
+    });
+    const revision = createHash("sha256")
+      .update(JSON.stringify([projectId, items]))
+      .digest("hex");
+    if (!commit) return { items, revision };
+    const body = z
+      .strictObject({
+        confirm: z.literal(true),
+        revision: z.string().length(64),
+      })
+      .parse(req.body);
+    if (body.revision !== revision)
+      throw new HttpError(
+        409,
+        "Demo reports changed. Review the updated list before resetting.",
+      );
+    if (!items.length) return { count: 0 };
+    return tx.bug.deleteMany({
+      where: { ...where, id: { in: items.map((item) => item.id) } },
+    });
+  });
+}
+projects.get("/:id/demo-reports", demoReset(false));
+projects.post("/:id/demo-reset", demoReset(true));

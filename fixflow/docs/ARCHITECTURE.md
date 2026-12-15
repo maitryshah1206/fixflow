@@ -27,3 +27,9 @@ The checkout simulation is a DemoMart Vite dev and preview middleware. For a sta
 Private issue reads run a parameterized, project-scoped PostgreSQL similarity query and return up to three suggestions alongside manually linked issues. Public reporting computes a safe signature locally. It never initiates a provider call.
 
 A member can request analysis from the issue page. Two authenticated transactions surround the optional network request. The first reads the source, and the second rechecks project access and the issue version before saving. The Zod contract in packages/shared/analysis.ts supplies both the OpenAI schema and the local result validator. Evidence, model suggestions and human links have separate storage. The local demo remains isolated. See [AI and duplicates](AI_AND_DUPLICATES.md).
+
+## Store and analytics
+
+DemoMart uses client-side navigation so the Shadow DOM reporter and in-memory interaction history survive a trip from catalog to checkout. Only the public project key travels in the fragment. Vite handles simulated failures in development and preview.
+
+Analytics uses the same Issue adapter as the list. Local calendar days group creations and resolutions independently, including older tickets resolved during the range. Mean time measures creation to recorded resolution. Breakdowns and captured failures use creation dates. Each method, route and status counts at most once per report. Missing telemetry is excluded from browser and page charts. This is a report count, not a site-wide failure rate.

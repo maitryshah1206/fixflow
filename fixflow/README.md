@@ -2,7 +2,7 @@
 
 **Stop chasing bugs. Start fixing them.**
 
-A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 4 adds on-demand analysis and PostgreSQL duplicate suggestions to the private issue workflow. A separate local demo still works without a database. AI defaults to a clearly labeled local mock.
+A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 5 adds an illustrated DemoMart store, source-aware analytics and reviewed demo cleanup. A separate local demo still works without a database. AI defaults to a clearly labeled local mock.
 
 ## Start in Windows PowerShell
 
@@ -23,6 +23,8 @@ For an existing install just run `npm.cmd run dev`. Use `npm.cmd install` when c
 - [DemoMart checkout](http://localhost:5174/checkout) and [widget script](http://localhost:4000/widget.js)
 
 ## Report a real issue from DemoMart
+
+Follow the [Phase 5 walkthrough](docs/DEMOMART.md) for the [catalog](http://localhost:5174/), four failures, mobile checkout, analytics and reset. Local defaults work without additional configuration. Reserve DEMOMART_ORIGIN for demo traffic.
 
 Use a private test project. Open Integration, allow the DemoMart origin and choose Open DemoMart. Select Place order to simulate HTTP 503, then Report a bug. Review the redacted diagnostics and check consent before sending. Open Issues in FixFlow to inspect the new report. Launching directly without a linked project displays setup instructions.
 

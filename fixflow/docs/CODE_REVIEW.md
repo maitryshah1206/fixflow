@@ -41,3 +41,7 @@ Build output contains non-blocking Rollup warnings about annotations in Zod depe
 - Retry and in-flight controls reduce repeated provider work. Per-process limits cannot enforce a global spending budget across restarts or multiple instances.
 - Similarity is an uncalibrated ranking. Manual links do not merge records. Existing manual reports without a signature can match by text. Same-project validation lives in the API.
 - Inspected the private analysis and match panels in an Edge screenshot. Production provider access, real response quality and live latency were not measured.
+
+## Phase 5 review
+
+The widget submission schema rejects client-provided source markers. Origin classification does not authorize deletion. Only an authenticated owner can delete the reviewed project subset. The revision hashes ticket IDs, numbers, titles and update times. It is not a backup or a lock on individual comments. A dedicated disposable demo project is recommended. Avoid mixing customer traffic with test traffic.

@@ -1,3 +1,4 @@
+import { DemoReset } from "./DemoReset";
 import { useState, useRef, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -363,15 +364,25 @@ export default function PrivateWorkspace() {
                   from its widget, then open Issues to see the saved evidence.
                 </p>
                 {project.origins.includes(demoOrigin) ? (
-                  <Button asChild>
+                  <div className="row flex-wrap">
+                    <Button asChild>
+                      <a
+                        target="_blank"
+                        rel="noreferrer"
+                        href={demoOrigin + "/checkout#" + project.widgetKey}
+                      >
+                        Open DemoMart ↗
+                      </a>
+                    </Button>
                     <a
+                      className="textlink"
                       target="_blank"
                       rel="noreferrer"
-                      href={demoOrigin + "/checkout#" + project.widgetKey}
+                      href={demoOrigin + "/#" + project.widgetKey}
                     >
-                      Open DemoMart ↗
+                      Browse catalog ↗
                     </a>
-                  </Button>
+                  </div>
                 ) : owner ? (
                   <Button
                     disabled={busy}
@@ -387,6 +398,7 @@ export default function PrivateWorkspace() {
                   <p>Ask the owner to allow {demoOrigin} first.</p>
                 )}
               </div>
+              {owner && <DemoReset key={project.id} id={project.id} />}
             </article>
           ) : page === 5 ? (
             <article>
@@ -443,7 +455,9 @@ export default function PrivateWorkspace() {
             </article>
           ) : (
             <>
-              {page !== 2 && <Charts rows={rows} full={page === 3} />}
+              {page !== 2 && (
+                <Charts base={base} rows={rows} full={page === 3} />
+              )}
               {page !== 3 && (
                 <Issues
                   base={base}

@@ -158,7 +158,21 @@ publicRoutes.post(
                 ? "JavaScript"
                 : "Other",
             steps: [],
-            context: { create: { evidence: context } },
+            context: {
+              create: {
+                evidence: {
+                  ...context,
+                  source:
+                    req.get("Origin") ===
+                    (process.env.DEMOMART_ORIGIN ||
+                      (process.env.NODE_ENV === "production"
+                        ? undefined
+                        : "http://localhost:5174"))
+                      ? "demomart"
+                      : "widget",
+                },
+              },
+            },
             history: {
               create: { event: "Widget report submitted with consent" },
             },

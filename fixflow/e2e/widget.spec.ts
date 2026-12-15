@@ -121,4 +121,72 @@ test("DemoMart reviews a frozen sanitized snapshot and sends it once to the corr
   await host.getByRole("button", { name: "Place order", exact: true }).click();
   await expect(host.getByText(/Checkout failed/)).toBeVisible();
   await host.close();
+  await page.getByRole("link", { name: "Analytics", exact: true }).click();
+  await page.getByLabel("Report source").selectOption("demomart");
+  await page.getByText("POST /api/checkout · 503 (1)").click();
+  await page.screenshot({
+    path: "test-results/analysis-store.png",
+    fullPage: true,
+  });
+  await page.getByRole("link", { name: /Checkout failed for me/ }).click();
+  await expect(page.getByText("Technical context")).toBeVisible();
+  await page.getByRole("link", { name: "Integration", exact: true }).click();
+  await page.getByText("Review demo reports").click();
+  await expect(
+    page.getByText(/FIX-\d+ · Checkout failed for me/),
+  ).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await page
+    .getByRole("button", { name: "Delete reviewed reports (1)" })
+    .click();
+  await expect(page.getByText("DemoMart reports deleted · 1")).toBeVisible();
+  await page.getByRole("link", { name: "Issues", exact: true }).click();
+  await expect(page.getByText("No issues yet")).toBeVisible();
+});
+test("DemoMart cart, image and coupon simulations recover through a successful mobile order", async ({
+  page,
+}) => {
+  await page.goto("http://localhost:5192/");
+  await page.screenshot({ path: "test-results/store.png" });
+  await page.setViewportSize({ width: 375, height: 730 });
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const mode = page.getByLabel("Failure scenario");
+  await button("Audio").click();
+  await expect(page.locator(".products article")).toHaveCount(2);
+  await page.getByText("Studio 01 headphones").click();
+  await mode.selectOption("image");
+  await expect(page.getByText("Image unavailable · 404")).toBeVisible();
+  await mode.selectOption("cart");
+  const add = button("Add Studio 01 headphones to cart");
+  await add.click();
+  await expect(page.locator("#notice")).toContainText("409");
+  await mode.selectOption("coupon");
+  await add.click();
+  await page.getByText("View cart").click();
+  await button("Increase Studio 01 headphones").click();
+  await button("Apply coupon").click();
+  await expect(page.locator("#notice")).toContainText("422");
+  await mode.selectOption("none");
+  await page.getByLabel("Coupon code").fill("FLOW10");
+  await button("Apply coupon").click();
+  await page.getByRole("link", { name: "Checkout" }).click();
+  await page.getByLabel(/Express/).check();
+  await page.reload();
+  await expect(page.locator(".total")).toContainText("₹4,647");
+  await page.screenshot({
+    path: "test-results/mobile-shop.png",
+    fullPage: true,
+  });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+  await button("Place order").click();
+  await expect(page.getByText("Order confirmed")).toBeVisible();
+  await page.getByText("Continue shopping").click();
+  await add.click();
+  page.once("dialog", (d) => d.accept());
+  await button("Reset shop").click();
+  await expect(mode).toHaveValue("checkout");
+  await expect(page.locator(".cart span")).toHaveText("0");
 });

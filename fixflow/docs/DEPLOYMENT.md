@@ -9,3 +9,7 @@ No hosted resources were provisioned or published. Obtain explicit authorization
 5. **Verification.** Require successful CI, review a staging report end to end and inspect logs for private data. If release checks fail, restore the previous compatible app build, pause writes if necessary and use a reviewed database recovery procedure.
 
 The parent repository workflow uses fixflow as working directory. The copy within fixflow supports a future standalone repository. CI is configured for push and pull request checks only. No automatic deployment is enabled.
+
+## DemoMart hosting
+
+Use a dedicated demo host. Set VITE_DEMO_ORIGIN on the web build and DEMOMART_ORIGIN on the API to that exact origin without a trailing slash. Production leaves new reports unmarked as DemoMart unless configured. Set VITE_WEB_ORIGIN and VITE_WIDGET_URL on the shop build. A static host needs SPA rewrites plus the four [simulation responses](DEMOMART.md) before the fallback. Vite middleware only runs in dev and preview.

@@ -38,6 +38,12 @@ The full local suite passed 29 Vitest tests and six Edge flows on a fresh Postgr
 
 The e2e/analysis.spec.ts scenario simulates an initial failure, retries a local analysis, reloads persisted suggestions and links and unlinks two similar tickets. Playwright explicitly sets mock mode on its API server. Provider tests use synthetic responses and never require an OpenAI key. A real provider request and hosted CI were not run.
 
+## Phase 5 verification
+
+On Windows with the disposable PostgreSQL script, both migrations and two seeds succeeded. All 32 Vitest tests and 7 Playwright scenarios passed. Database test files run sequentially against the shared schema. Rate limits remain active. The reset suite exercises a changed revision, missing confirmation, permission checks, source isolation, project boundaries and a fresh empty reset.
+
+The linked checkout test verifies consent, stored 503 evidence, analytics drill-down and owner deletion. The standalone mobile purchase checks image, cart and coupon failures, retry, discount arithmetic, persistence, successful payment simulation and shop reset. See [manual steps](DEMOMART.md).
+
 ## Future coverage
 
-Test production proxy behavior, concurrent edits, an authorized live provider smoke test, assistive technology and the complete DemoMart reporting path.
+Test production proxy behavior, concurrent edits, an authorized live provider smoke test, assistive technology and additional browsers.

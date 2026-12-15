@@ -6,7 +6,7 @@
 2. Open Integration. As owner, select Allow http://localhost:5174 if necessary. This saves the exact origin for that project. Select Open DemoMart.
 3. On the linked checkout page, select Place order. DemoMart returns a simulated HTTP 503. The optional gift note stays on the page.
 4. Select Report a bug. Describe the issue using synthetic details, review the diagnostics and optionally add or remove the masked layout. Check the consent box and select Send report.
-5. Return to Issues in the same project and open the new ticket. Check the path, POST /api/checkout status and action label. This creates a real PostgreSQL record. Owners can delete the test ticket. Demo reset has no effect on it.
+5. Return to Issues in the same project and open the new ticket. Check the path, POST /api/checkout status and action label. This creates a real PostgreSQL record. Owners can review and remove marked reports in Integration. Reset shop and the local sample reset leave database reports intact. See [DemoMart](DEMOMART.md).
 
 The bare DemoMart URL shows setup instructions. The Integration link supplies a public project key through the URL fragment. The widget never includes that fragment in diagnostics.
 

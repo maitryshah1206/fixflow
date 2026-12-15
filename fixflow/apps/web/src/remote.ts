@@ -71,6 +71,9 @@ export async function listIssues(project: Project) {
       rows.push({
         id: "FIX-" + t.number,
         recordId: t.id,
+        source: t.context?.evidence.source ?? (t.context ? "widget" : "manual"),
+        failures: t.context?.evidence.failures ?? [],
+        errors: t.context?.evidence.errors ?? [],
         title: t.title,
         description: t.description,
         severity: t.severity,
