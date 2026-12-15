@@ -21,3 +21,25 @@ Seven unit/component/API tests and three Edge flows passed. Lint, type checking 
 ## Document, ship preparation and automate
 
 Wrote README.md, AGENTS.md, .env.example and docs for architecture, data, API scope, progress and deployment. Added the Vercel rewrite and GitHub Actions checks for the parent repository and standalone folder. Local servers started on 5173, 4000 and 5174. No remote CI, deployment or paid service was run. Next implement authentication and authorization before enabling private writes.
+
+## 15 December 2026 · Phase 2 · Understand and plan
+
+Reviewed AGENTS.md, README.md, progress, schema, routes, data adapter and Phase 1 tests. The existing migration supports users, sessions, projects, roles and issue activity. Chose a separate /workspace route and an isolated local PostgreSQL 18 cluster. Retained /app as a database-independent sample workspace. No new SQL migration was needed.
+
+## Build · Accounts, projects and issues
+
+Added scripts/local-db.ps1 and initialized the dedicated loopback cluster on 55467. Created the development database, stored a generated application login in the ignored environment file and applied the migration. No existing databases were modified.
+
+Added services/password.ts, middleware/session.ts and controllers for auth, projects and bugs. Implemented salted scrypt, session digests and expiry, cookie flags, request origin checks, rate limiting and transaction-scoped role checks. Implemented project settings, keys, membership, assignment, resolution transitions, comments and activity. Protected deletion with owner checks.
+
+Connected registration, login and private queries using remote.ts, PrivateWorkspace.tsx, ProjectForms.tsx and PrivateIssue.tsx. Reused charts and issue lists. Sample data stays local. The development proxy keeps browser requests on one origin.
+
+## Test and review
+
+Added private.test.ts, e2e/private.spec.ts and scripts/test-postgres.ps1. The first private browser flow exposed a double navigation after creation. Removed the second redirect. Scoped an ambiguous test to the issues table after waiting for navigation. Changed the edit form to submit differences only. Reviewed a private ticket screenshot and verified the local frontend, signed-out API response and PostgreSQL availability.
+
+Final local checks passed for Prisma generation and validation, migrations, repeated seeding, ESLint, strict TypeScript, 13 Vitest tests, four Edge flows and all production builds. A pg deprecation and Rollup dependency warnings remain. The disposable test cluster was stopped and removed. The local development database remains available.
+
+## Document, ship preparation and automate
+
+Updated README, contributor guidance, API, architecture, database, review, testing, progress and deployment notes. Enabled database tests in both workflow layouts. No hosted CI or deployment was performed. Phase 3 will implement the public widget flow. Email verification, recovery and hosted cookie testing remain release tasks.

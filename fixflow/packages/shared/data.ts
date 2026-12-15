@@ -29,6 +29,7 @@ export const analysis = z
   })
   .strict();
 export type Issue = {
+  recordId?: string;
   id: string;
   title: string;
   description: string;

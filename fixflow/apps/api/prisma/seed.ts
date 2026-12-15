@@ -1,6 +1,7 @@
-import { db } from "../src/db/index.js";
+import { database } from "../src/db/index.js";
 import { sample, projects, mock } from "../../../packages/shared/data.js";
 import type { Status } from "@prisma/client";
+const db = database();
 try {
   await db.$transaction(
     async (tx) => {

@@ -2,7 +2,7 @@
 
 **Stop chasing bugs. Start fixing them.**
 
-A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 1 is an interactive, local prototype. All workspace data is synthetic. No real login, AI calls, website capture or remote persistence are enabled.
+A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 2 provides real accounts, project membership and PostgreSQL-backed issues. A separate local demo still works without a database. AI and automatic capture remain preview features.
 
 ## Start in Windows PowerShell
 
@@ -17,18 +17,34 @@ npm.cmd run dev
 
 For an existing install just run `npm.cmd run dev`. Use `npm.cmd install` when changing dependencies. Stop with Ctrl+C. No environment variables or database are required for the preview.
 
+- [Register](http://localhost:5173/register), [log in](http://localhost:5173/login) or [resume a private workspace](http://localhost:5173/workspace)
 - [Web](http://localhost:5173) and [local workspace](http://localhost:5173/app)
 - [API liveness](http://localhost:4000/health)
 - [DemoMart scaffold](http://localhost:5174) for the future host website
 
-## Two-minute walkthrough
+## Two-minute demo walkthrough
 
 1. Change the example report on the home page. Open its ticket. Point out which fields are sample observations and which are template suggestions.
 2. Open Dashboard. Report a bug using fictional details, post a comment and mark it Resolved.
 3. Search by ID, then compare the project metrics and change the analytics range. Switch to Orbit Admin to see the second dataset.
 4. In Settings, reset the two sample projects. Reset affects only this browser's FixFlow sample key. Theme is retained.
 
-## Optional PostgreSQL
+## Private workspaces on Windows
+
+For this development machine, a dedicated PostgreSQL 18 cluster is configured under %LOCALAPPDATA%\\FixFlow\\postgres18. It listens on 127.0.0.1 port 55467 and runs without installing a Windows service. Keep the ignored .env private and backed up. Its generated database login is required to reconnect. The app stores accounts and projects in PostgreSQL.
+
+After restarting Windows, from fixflow run
+
+```powershell
+.\\scripts\\local-db.ps1
+npm.cmd run dev
+```
+
+For a new checkout using the helper, run it before creating .env, then run npm.cmd run db:migrate before starting the app. The helper creates a new cluster and application database role only on first use. It refuses to overwrite an existing .env. Stop the dedicated cluster with `.\\scripts\\local-db.ps1 -Stop` after stopping the app.
+
+Register, create a project, then choose Report bug. Use Projects to change the name and allowed origins or add a teammate who has already registered. Integration shows the public key and example snippet. Project owners can rotate keys and remove members. Members can report, assign, update and comment on issues. Owners can also delete issues and projects.
+
+## Alternative PostgreSQL setup
 
 Use an empty development database. In pgAdmin create a database named fixflow owned by a local development role, or run the following with an existing role allowed to create databases. Adjust the PostgreSQL version and role as needed.
 
@@ -42,10 +58,11 @@ Edit DATABASE_URL in .env with the actual role, URL-encoded password, port and d
 ```powershell
 npm.cmd run db:generate
 npm.cmd run db:migrate
+# Optional synthetic fixtures for development only
 npm.cmd run db:seed
 ```
 
-Seeding does not switch the web UI away from local demo data. PORT defaults to 4000. AI_MODE, OPENAI_MODEL and OPENAI_API_KEY are reserved for later backend work.
+The passwordless seed identity cannot sign in. /app always uses local examples. PORT defaults to 4000 and WEB_ORIGIN defaults to http://localhost:5173 in development. Use localhost consistently. Vite forwards /api to the API server. Set API_TARGET in the Vite process environment for a different API address. AI_MODE, OPENAI_MODEL and OPENAI_API_KEY are reserved for later backend work.
 
 ## Engineering notes
 

@@ -41,12 +41,14 @@ export function Issues({
   rows,
   update,
   recent = false,
+  base = "/app",
   q = "",
   search,
 }: {
   rows: Issue[];
   update: Update;
   recent?: boolean;
+  base?: string;
   q?: string;
   search?: (s: string) => void;
 }) {
@@ -67,7 +69,7 @@ export function Issues({
       {recent ? (
         <div className="row spread">
           <h3>Recent issues</h3>
-          <Link className="textlink" to="/app/issues">
+          <Link className="textlink" to={base + "/issues"}>
             View all →
           </Link>
         </div>
@@ -138,7 +140,7 @@ export function Issues({
             {items.slice(current * size, current * size + size).map((b) => (
               <tr key={b.id}>
                 <td>
-                  <Link to={"/app/issues/" + b.id}>
+                  <Link to={base + "/issues/" + (b.recordId ?? b.id)}>
                     <small>{b.id}</small>
                     {b.title}
                   </Link>

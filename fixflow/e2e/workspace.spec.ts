@@ -1,13 +1,9 @@
 import { test, expect } from "@playwright/test";
-test("registration is validation-only and demo resets locally", async ({
-  page,
-}) => {
+test("registration validates and demo resets locally", async ({ page }) => {
   await page.goto("/register");
-  await page.getByRole("button", { name: "Register · Demo only" }).click();
+  await page.getByRole("button", { name: "Register" }).click();
   await expect(page.getByText("Enter a valid email")).toBeVisible();
-  await page.getByLabel("Email").fill("sample@example.test");
-  await page.getByLabel("Password").fill("fictionaldemo");
-  await page.getByRole("button", { name: "Register · Demo only" }).click();
+  await page.getByText("Skip to demo workspace").click();
   await page.getByLabel("Project", { exact: true }).selectOption("Orbit Admin");
   await expect(
     page.locator("tbody").getByText("CSV export skips final row"),

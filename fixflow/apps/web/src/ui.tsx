@@ -29,11 +29,17 @@ export function Theme() {
     </button>
   );
 }
-export function Snippet({ project = "DemoMart" }) {
+export function Snippet({
+  project = "DemoMart",
+  widgetKey,
+}: {
+  project?: string;
+  widgetKey?: string;
+}) {
   const [state, set] = useState("Copy snippet");
   const code =
-    '<script src="http://localhost:4000/widget.js"\n  data-project-key="demo_' +
-    project.toLowerCase().replace(" ", "_") +
+    '<script src="http://localhost:4000/widget.js"\n  data-project-key="' +
+    (widgetKey ?? "demo_" + project.toLowerCase().replace(" ", "_")) +
     '"></script>';
   return (
     <div className="code">

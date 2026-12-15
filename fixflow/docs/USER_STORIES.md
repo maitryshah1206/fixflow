@@ -7,4 +7,4 @@
 5. As an owner I want to add a member and manage permitted origins. Removing membership must revoke access on the next request.
 6. As a lead I want to compare weekly reports and resolutions and identify affected pages without mixing projects.
 
-Story 1 runs locally. The remaining stories describe product acceptance targets. See PROGRESS.md for partial implementations.
+Story 1 runs locally. The private workspace supports assignment and discussion in story 4, owner operations in story 5 and project-scoped charts in story 6. Automatic evidence and AI remain pending. See PROGRESS.md for partial implementations.

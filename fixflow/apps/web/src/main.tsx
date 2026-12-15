@@ -8,7 +8,6 @@ import {
   Navigate,
   Link,
   useLocation,
-  useNavigate,
 } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -16,19 +15,30 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useEffect, lazy, Suspense } from "react";
 import Landing from "./Landing";
+import { api, sessionChanged, type Account } from "./remote";
+import { useQuery } from "@tanstack/react-query";
+const PrivateWorkspace = lazy(() => import("./PrivateWorkspace"));
 
 import { Brand, Button, Theme } from "./ui";
 const Workspace = lazy(() => import("./Workspace"));
 const schema = z.object({
+  name: z.string().trim().min(1, "Enter your name").max(80).optional(),
   email: z.email("Enter a valid email"),
-  password: z.string().min(8, "Use at least 8 characters"),
+  password: z.string().min(8, "Use at least 8 characters").max(128),
 });
 function Auth({ signup = false }) {
-  const navigate = useNavigate();
+  const current = useQuery({
+    queryKey: ["private", "me"],
+    queryFn: () => api<Account>("/auth/me"),
+    retry: false,
+    gcTime: 0,
+  });
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(schema) });
   return (
     <main className="auth">
@@ -39,18 +49,44 @@ function Auth({ signup = false }) {
         </div>
         <h2>{signup ? "Create your account" : "Welcome back"}</h2>
         <p>
-          Local demo · Use fictional details. This form only checks the format
-          and opens sample data. No credentials are sent or saved by FixFlow.
+          {signup
+            ? "Create a private workspace for your projects."
+            : "Sign in to manage your projects and issues."}
         </p>
+        {current.data && (
+          <Link className="textlink mb-4" to="/workspace">
+            Continue as {current.data.name} →
+          </Link>
+        )}
         <form
           autoComplete="off"
           noValidate
-          onSubmit={handleSubmit(() => navigate("/app"))}
+          onSubmit={handleSubmit(async (data) => {
+            try {
+              await api(
+                signup ? "/auth/register" : "/auth/login",
+                "POST",
+                data,
+              );
+              sessionChanged();
+              location.replace("/workspace");
+            } catch (error) {
+              setError("root", {
+                message:
+                  error instanceof Error ? error.message : "Could not sign in.",
+              });
+            }
+          })}
         >
           {signup && (
             <label>
               Name
-              <input placeholder="Alex Chen" />
+              <input
+                placeholder="Alex Chen"
+                autoComplete="name"
+                {...register("name")}
+              />
+              <span role="alert">{errors.name?.message}</span>
             </label>
           )}
           <label>
@@ -66,13 +102,16 @@ function Auth({ signup = false }) {
             Password
             <input
               type="password"
-              autoComplete="new-password"
+              autoComplete={signup ? "new-password" : "current-password"}
               placeholder="8+ characters"
               {...register("password")}
             />
           </label>
           <span role="alert">{errors.password?.message}</span>
-          <Button>{signup ? "Register" : "Log in"} · Demo only</Button>
+          <span role="alert">{errors.root?.message}</span>
+          <Button disabled={isSubmitting}>
+            {isSubmitting ? "Please wait…" : signup ? "Register" : "Log in"}
+          </Button>
           <Button variant="outline" asChild>
             <Link to="/app">Skip to demo workspace</Link>
           </Button>
@@ -106,7 +145,17 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Auth />} />
-        <Route path="/register" element={<Auth signup />} />
+        <Route path="/register" element={<Auth key="register" signup />} />
+        <Route
+          path="/workspace/:projectId?/*"
+          element={
+            <Suspense
+              fallback={<div className="skeleton">Loading workspace…</div>}
+            >
+              <PrivateWorkspace />
+            </Suspense>
+          }
+        />
         <Route
           path="/app/*"
           element={

@@ -1,17 +1,19 @@
-# Architecture
+# FixFlow architecture
 
-## Running today
+React Router keeps two workspaces separate. The landing page links to both. Shared charts and issue tables consume the same display model.
 
-React Router loads the marketing and validation screens, then lazily loads Workspace. Components call useIssues in apps/web/src/data.ts. TanStack Query caches the result of a local repository backed by the browser key fixflow.sample.v1. A status change updates the sample, history and relevant charts. The theme uses a separate preference. Demo details remain on this browser until reset or storage removal.
+## Private flow
 
-packages/shared/data.ts defines report and analysis validation, template suggestions and the synthetic dataset. The Prisma seed consumes the same fixtures independently. The API serves liveness even with PostgreSQL offline. This separates the visual demo from infrastructure failures.
+1. Register or log in. The web client in apps/web/src/remote.ts sends same-origin requests under /api. Vite forwards them to Express in development. The server stores a versioned, salted scrypt password hash. The client never persists credentials.
+2. The API issues a random 32-byte session token in an HTTP-only, SameSite=Lax cookie. The Session table stores a SHA-256 digest with a seven-day expiry. Production uses a Secure cookie with the __Host- prefix. Local HTTP uses ff_local. Login replaces the current browser session and logout revokes it. The server rejects writes without a matching Origin and X-FixFlow header.
+3. PrivateWorkspace checks /auth/me and queries member projects. TanStack Query keys include account and project IDs. It clears private state on logout and refreshes active views periodically. Other open workspace tabs receive account changes through BroadcastChannel when supported.
+4. Express resolves private operations in serializable transactions, checking the session and current membership. Project owners control settings, key rotation, project deletion, membership and issue deletion. Members can view, create and edit issues and add comments. Assignment is limited to project members. A removed member loses database access on the next request.
+5. The API paginates issues and the frontend reads batches of 100 for the selected project so its local search and charts cover the full dataset. Individual issue requests load discussion and activity. Edits send only changed fields. For larger projects move aggregate calculations into SQL and drive the table directly from paged queries.
 
-## Planned service boundary
+## Demo flow
 
-1. Replace local list and write operations with authenticated project queries and per-record mutations. Use project IDs in query keys and clear private caches at logout. Preserve a separate local demo entry.
-2. Express middleware checks session and project membership. Controllers validate requests. Services perform transactional writes through Prisma. Store a digest of a random session ID. Configure HTTP-only cookies, expiry, origin and CSRF controls for the final domains.
-3. A vanilla TypeScript widget in Shadow DOM submits explicitly reviewed evidence to an isolated public write route. Limit event buffers and skip the widget's own requests. Strip query strings, dynamic identifiers and sensitive text. Never read form values, credentials, cookies, storage, headers or bodies. Exclude private elements and disable screenshots by default.
-4. Save the report before calling the server-side AI service. Treat text as untrusted data. Minimize context, validate the JSON contract, label suggestions, permit a bounded retry and keep a local mock.
-5. Query normalized error signatures and pg_trgm within the project. Surface at most three scored candidates for explicit linking.
+The /app routes use data.ts and fixflow.sample.v1 in local storage. Browser fixtures come from packages/shared/data.ts. Reset affects these examples only. Database seeding imports the same fixture source but does not authenticate a demo user. No private records are copied into the demo.
 
-The local adapter currently writes the whole demo list. Private writes must use resource-specific operations to avoid overwriting concurrent edits.
+## Next boundaries
+
+The widget will submit reviewed, minimized evidence to a separate public write endpoint with origin and rate controls. It must have no private read access. Save reports before attempting model calls. Later steps include structured AI output, bounded retries, normalized error signatures and project-scoped pg_trgm suggestions.

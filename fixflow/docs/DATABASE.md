@@ -12,8 +12,14 @@ The schema and initial migration live under apps/api/prisma. Run the development
 | BugRelation            | Directed pair with a composite primary key. Add same-project and self-link enforcement before enabling writes.                                                     |
 | Attachment             | Metadata and unique storage object key. Uploads are disabled.                                                                                                      |
 
-All models have created and updated times. Dependent evidence and timeline records cascade with their bug. Status enums use InProgress and InReview internally. Map them to readable UI labels when building the API. Browser fixture IDs are stable demo labels. Future API labels should use the database number.
+All models have created and updated times. Dependent evidence and timeline records cascade with their bug. Status enums use InProgress and InReview internally. The private client maps them to readable UI labels. Browser fixture IDs are stable demo labels. Private issue labels use FIX- plus the database number. The API uses internal IDs for lookups.
 
 Seeding runs in a transaction and uses stable sample IDs with upsert and no update. It creates a sample user, two projects, 26 bugs with contexts, comments, activities and mock analyses. Reruns preserve existing rows. Seeding is separate from browser reset.
 
 The initial migration contains no pg_trgm extension or similarity index. Add them in Phase 4 after checking availability in development and staging.
+
+## Phase 2
+
+The existing migration already covered accounts, roles and issue CRUD. No schema migration was needed. The dedicated Windows cluster uses port 55467, a local application role and a generated database password stored in the ignored .env. Keep that file private and separate from shared project archives. The cluster is for development only. The bootstrap administrator password is generated and discarded. The application role owns the fixflow database.
+
+Protected operations run inside serializable Prisma transactions. Session expiry is checked on access. Sign-in prunes expired sessions for that account. Comments and status changes write activity in the same transaction. Resolving or closing records the first completion time, and reopening resets it. Member removal clears assignments while preserving authorship of existing reports and comments.

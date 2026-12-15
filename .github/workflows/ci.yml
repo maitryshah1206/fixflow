@@ -11,9 +11,10 @@ jobs:
         env:
           POSTGRES_PASSWORD: test
           POSTGRES_DB: fixflow
-        ports: ['5432:5432']
+        ports: ["5432:5432"]
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
+      FIXFLOW_DB_TESTS: "1"
       DATABASE_URL: postgresql://postgres:test@localhost:5432/fixflow
     steps:
       - uses: actions/checkout@v4

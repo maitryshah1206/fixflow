@@ -1,6 +1,6 @@
-# Local verification
+# Verification
 
-Run from fixflow after npm ci and npm run db:generate.
+Use Node 24, npm ci and npm run db:generate. Standard checks from fixflow are
 
 ```powershell
 npm.cmd run lint
@@ -10,20 +10,22 @@ npm.cmd run test:e2e
 npm.cmd run build
 ```
 
-Playwright uses installed Microsoft Edge on Windows. Elsewhere install Chromium with `npx playwright install chromium`. The suite starts Vite if necessary or reuses port 5173 outside CI. Local loopback must be available to Supertest and Playwright. Browser profiles are isolated. Screenshots are written to ignored test-results. No test requires paid AI access.
+The default test commands skip PostgreSQL-only scenarios. To include them on Windows with PostgreSQL 18 and Edge installed, run
 
-| Check                         | Phase 1 evidence                                                                                                                                                                                           |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vitest, React Testing Library | Five tests for combined filters, metric totals, malformed output, empty descriptions and changing preview examples                                                                                         |
-| Supertest                     | Two tests for liveness and the absent project endpoint                                                                                                                                                     |
-| Playwright                    | Three flows for issue creation, comment, resolution, persistence, search and analytics, mobile navigation and dark theme, registration validation, project switch, snippet, reset, pagination and severity |
-| PostgreSQL 18                 | Fresh isolated cluster, migration deploy and two seed runs. SQL returned 26 bugs, 2 projects and 26 analyses. Cluster stopped after verification.                                                          |
-| Manual visual review          | Headless Edge screenshots at 1280 × 720 and 390 × 844. Chart legend and initial animation corrected.                                                                                                       |
+```powershell
+.\\scripts\\test-postgres.ps1
+```
 
-## Next coverage
+The script initializes a temporary cluster on 127.0.0.1 port 55468, overrides DATABASE_URL for the test process, applies the migration, runs the seed twice, enables FIXFLOW_DB_TESTS=1, runs Vitest and Playwright, stops the server and removes its temporary data. Pass -Bin to select another PostgreSQL bin directory. The browser suite starts dedicated servers on 4091 and 5191. The regular development ports remain independent.
 
-- Test registration hashing, login failure messages, session expiry, logout, owner restrictions and cross-project denial with two independent users.
-- Exercise project and bug CRUD, concurrency, relation scoping and comment persistence on disposable PostgreSQL.
-- Verify widget consent, origin allowlist, size limits, rate limits, redaction fixtures and a failing host request.
-- Test schema failures, quotas, AI retries, duplicate ordering and project boundaries with provider doubles.
-- Run DemoMart checkout through to persisted ticket. Include keyboard, screen reader, tablet, Firefox and WebKit review.
+For Linux CI, use a disposable PostgreSQL database, set DATABASE_URL and FIXFLOW_DB_TESTS=1, migrate, seed and install Chromium using npx playwright install --with-deps chromium. The workflows use a PostgreSQL service. Do not enable this flag against a shared or production database. Tests create synthetic records.
+
+## Phase 2 results on Windows
+
+- Vitest passed 13 tests. Five cover the demo and shared validation. Two cover liveness and signed-out project access. Six PostgreSQL scenarios cover signup, hashing, bad credentials, origin rejection, owner restrictions, key rotation, membership removal, issue writes, assignment, comments, expiry, production cookie attributes and logout.
+- Playwright passed four Edge flows. Three exercise sample views and mobile navigation. The fourth uses two separate browser contexts to register, persist sessions, create a project, add a member, assign and edit a ticket, resolve it, discuss it, sign in again, delete records and verify revocation.
+- Prisma generation and validation, repeat seed, lint, strict type checking and all builds passed locally. Hosted CI has not run.
+
+## Future coverage
+
+Test widget consent, rate limits, origin checks, request metadata redaction, AI retries, duplicate ordering, concurrent edits, assistive technology and the complete DemoMart reporting path.

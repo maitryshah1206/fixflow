@@ -6,6 +6,6 @@ it("answers liveness without database configuration", async () => {
     .get("/health")
     .expect(200, { service: "fixflow", status: "ok" });
 });
-it("does not expose an unfinished API", async () => {
-  await request(app).get("/projects").expect(404);
+it("requires a session to list projects", async () => {
+  await request(app).get("/projects").expect(401);
 });
