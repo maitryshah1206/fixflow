@@ -8,7 +8,13 @@ export type Project = {
   members: { role: "Owner" | "Member"; user: Account }[];
   _count: { bugs: number };
 };
+import type { Analysis, Candidate, Related } from "@fixflow/shared/analysis";
 export type Ticket = {
+  analysisMode: "mock" | "openai";
+  analysisInput?: unknown;
+  analysis: { mode: string; result: Analysis; updatedAt: string } | null;
+  links: Related[];
+  candidates: Candidate[];
   context?: { evidence: import("@fixflow/shared/privacy").Evidence } | null;
   projectId: string;
   id: string;

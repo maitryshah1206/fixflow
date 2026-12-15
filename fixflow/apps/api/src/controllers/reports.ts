@@ -13,6 +13,7 @@ import {
   sensitive,
 } from "@fixflow/shared/privacy";
 import { database } from "../db/index.js";
+import { evidenceSignature } from "../services/similarity.js";
 const route = z.string().max(240).startsWith("/").transform(safePath);
 const coord = z.int().min(0).max(1000);
 const block = z
@@ -145,6 +146,7 @@ publicRoutes.post(
         await tx.bug.create({
           data: {
             projectId: project.id,
+            signature: evidenceSignature(context),
             title: Array.from(description.replace(/\s+/g, " "))
               .slice(0, 100)
               .join(""),

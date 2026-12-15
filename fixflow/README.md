@@ -2,7 +2,7 @@
 
 **Stop chasing bugs. Start fixing them.**
 
-A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 3 adds an embeddable reporter to real accounts, project membership and PostgreSQL-backed issues. A separate local demo still works without a database. AI analysis remains a local preview.
+A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 4 adds on-demand analysis and PostgreSQL duplicate suggestions to the private issue workflow. A separate local demo still works without a database. AI defaults to a clearly labeled local mock.
 
 ## Start in Windows PowerShell
 
@@ -26,7 +26,13 @@ For an existing install just run `npm.cmd run dev`. Use `npm.cmd install` when c
 
 Use a private test project. Open Integration, allow the DemoMart origin and choose Open DemoMart. Select Place order to simulate HTTP 503, then Report a bug. Review the redacted diagnostics and check consent before sending. Open Issues in FixFlow to inspect the new report. Launching directly without a linked project displays setup instructions.
 
-[Widget installation and privacy guide](docs/WIDGET.md) · npm run dev builds the script at startup. Use npm run dev:widget for automatic rebuilds while editing the widget. No AI key or extra database migration is required.
+[Widget installation and privacy guide](docs/WIDGET.md) · npm run dev builds the script at startup. Use npm run dev:widget for automatic rebuilds while editing the widget. The widget does not need a provider key.
+
+## Analyze and compare reports
+
+For existing installations run `npm.cmd run db:migrate` to enable pg_trgm and its indexes. Open an issue in a private project and choose Analyze issue. Review the unconfirmed suggestions alongside the evidence. Create another report with similar wording or the same failed request to test matching. Inspect a candidate and choose Link issue or Unlink. No automatic merges occur.
+
+See [AI setup and duplicate scoring](docs/AI_AND_DUPLICATES.md) for provider configuration, data minimization, limits and the local walkthrough.
 
 ## Two-minute demo walkthrough
 
@@ -68,7 +74,7 @@ npm.cmd run db:migrate
 npm.cmd run db:seed
 ```
 
-The passwordless seed identity cannot sign in. /app always uses local examples. PORT defaults to 4000 and WEB_ORIGIN defaults to http://localhost:5173 in development. Use localhost consistently. Vite forwards /api to the API server. Set API_TARGET in the Vite process environment for a different API address. AI_MODE, OPENAI_MODEL and OPENAI_API_KEY are reserved for later backend work.
+The passwordless seed identity cannot sign in. /app always uses local examples. PORT defaults to 4000 and WEB_ORIGIN defaults to http://localhost:5173 in development. Use localhost consistently. Vite forwards /api to the API server. Set API_TARGET in the Vite process environment for a different API address. AI_MODE defaults to mock. Only the backend uses OPENAI_MODEL and OPENAI_API_KEY.
 
 ## Engineering notes
 

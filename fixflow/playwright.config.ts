@@ -12,7 +12,12 @@ export default defineConfig({
         {
           url: "http://localhost:4091/health",
           command: "npm run dev -w api",
-          env: { PORT: "4091", WEB_ORIGIN: baseURL },
+          env: {
+            PORT: "4091",
+            WEB_ORIGIN: baseURL,
+            AI_MODE: "mock",
+            OPENAI_API_KEY: "",
+          },
         },
         {
           url: baseURL,

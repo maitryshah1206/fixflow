@@ -15,7 +15,11 @@ const failures: ErrorRequestHandler = (err, _req, res, next) => {
         .join(". "),
     });
   else if (err.code === "P2002")
-    res.status(409).json({ error: "This email or membership already exists." });
+    res.status(409).json({
+      error: _req.path.endsWith("/relations")
+        ? "These issues are already linked."
+        : "This email or membership already exists.",
+    });
   else if (err.code === "P2034")
     res
       .status(409)

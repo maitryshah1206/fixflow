@@ -22,6 +22,8 @@ The widget holds bounded diagnostic arrays in memory. A frozen preview, an optio
 
 The checkout simulation is a DemoMart Vite dev and preview middleware. For a static deployment a host function must supply the simulated HTTP 503. The full catalog, cart and reset remain Phase 5 work.
 
-## Next boundaries
+## Phase 4 flow
 
-Phase 4 should analyze a minimized subset of persisted evidence, preserve the original ticket on model failure and validate structured responses. Use normalized error signatures and project-scoped pg_trgm candidates for suggested links.
+Private issue reads run a parameterized, project-scoped PostgreSQL similarity query and return up to three suggestions alongside manually linked issues. Public reporting computes a safe signature locally. It never initiates a provider call.
+
+A member can request analysis from the issue page. Two authenticated transactions surround the optional network request. The first reads the source, and the second rechecks project access and the issue version before saving. The Zod contract in packages/shared/analysis.ts supplies both the OpenAI schema and the local result validator. Evidence, model suggestions and human links have separate storage. The local demo remains isolated. See [AI and duplicates](AI_AND_DUPLICATES.md).

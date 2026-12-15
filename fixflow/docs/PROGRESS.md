@@ -30,14 +30,20 @@
 - [x] Integration setup, DemoMart checkout simulation and private evidence display
 - [x] Widget privacy tests, public endpoint checks and desktop and mobile Edge flow
 
+## Completed for Phase 4
+
+- [x] Structured OpenAI Responses adapter, shared Zod validation and local mock fallback
+- [x] Member-controlled analysis, input preview, bounded retry, usage controls and saved results
+- [x] Local PostgreSQL pg_trgm migration, signature matching and up to three project-scoped candidates
+- [x] Manual issue links, unlinking, activity history, failure and permission tests
+
 ## In progress
 
-- [ ] Analysis has a Zod contract and template output. Related tickets use local category or path matches.
+- [ ] Live provider verification is pending explicit authorization for a paid request. Offline provider doubles passed.
 - [ ] Browser coverage includes desktop and mobile Edge. Complete the accessibility and cross-browser review.
 
 ## Pending
 
-- [ ] Phase 4 · Backend OpenAI adapter, validation, quotas, retries, pg_trgm scoring and manual relations
 - [ ] Phase 5 · Expand analytics with widget evidence, expand DemoMart into a catalog and cart with more failures and demo reset
 - [ ] Phase 6 · Full regression, privacy, accessibility and responsive review
 - [ ] Phase 7 · Run hosted CI, obtain authorization for staging, verify deployment and rehearse submission

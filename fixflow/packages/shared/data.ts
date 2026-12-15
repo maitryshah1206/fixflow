@@ -8,26 +8,12 @@ export const statuses = [
   "Closed",
   "Reopened",
 ] as const;
-export const levels = ["Critical", "High", "Medium", "Low"] as const;
+import { analysis, levels } from "./analysis.js";
+export { analysis, levels };
 export const report = z.object({
   description: z.string().trim().min(5).max(600),
   severity: z.enum(levels),
 });
-export const analysis = z
-  .object({
-    title: z.string(),
-    summary: z.string(),
-    category: z.string(),
-    suggestedSeverity: z.enum(levels),
-    reproductionSteps: z.array(z.string()),
-    expectedBehavior: z.string(),
-    actualBehavior: z.string(),
-    possibleRootCauses: z.array(z.string()),
-    suggestedInvestigation: z.array(z.string()),
-    suggestedTestCases: z.array(z.string()),
-    missingInformation: z.array(z.string()),
-  })
-  .strict();
 export type Issue = {
   recordId?: string;
   id: string;

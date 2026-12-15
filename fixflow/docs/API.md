@@ -73,4 +73,12 @@ OPTIONS and POST /reports/:key require a current UUID widget key and an exact re
 
 Optional context.layout contains up to 48 typed rectangles with coordinates normalized to 0–1000. See [WIDGET.md](WIDGET.md) and packages/shared/privacy.ts. The server rechecks the project and origin within the write transaction. A successful POST returns 201 with only `{"accepted":true}`. No private issue ID, profile, cookie or project data is returned. A GET to the submission path has no handler.
 
-The per-minute limits are 90 preflights per client IP, 10 POST attempts per client IP and 60 POST attempts per allowed project. Limits are process-local. Invalid payloads return 400, missing permission 403, oversized JSON 413 and throttled requests 429. The browser can show a generic delivery failure for CORS denials. AI retry and issue relations remain future work.
+The per-minute limits are 90 preflights per client IP, 10 POST attempts per client IP and 60 POST attempts per allowed project. Limits are process-local. Invalid payloads return 400, missing permission 403, oversized JSON 413 and throttled requests 429. The browser can show a generic delivery failure for CORS denials. See the member routes below.
+
+## Analysis and related reports
+
+GET /bugs/:id includes analysis (nullable), analysisMode, candidates and links. When live mode is enabled it also includes the minimized analysisInput for member review. The analysis object contains mode, result and updatedAt. A valid result has all 11 fields defined in packages/shared/analysis.ts. See [analysis and duplicates](AI_AND_DUPLICATES.md).
+
+POST /bugs/:id/analyze is member-only. Send `{"mode":"mock"}` for local templates. A live request uses mode openai and updatedAt copied from the latest bug response. The server checks the configured mode, caller access and report version. Successful output is stored and returned with HTTP 200. Repeat the action to retry. Conflicts return 409, usage limits 429 and unusable provider responses 502. Existing report fields are never replaced by suggestions.
+
+POST /bugs/:id/relations accepts either targetId (the other internal ID) or number (the numeric part of FIX-42). DELETE /bugs/:id/relations/:targetId removes the connection. Responses include a linked boolean. Only current members may link two different issues inside one project. Reversed links represent the same pair. Existing pairs return 409 on repeated creation. Candidates are capped at three and contain id, number, title, status, similarity and signatureMatch.

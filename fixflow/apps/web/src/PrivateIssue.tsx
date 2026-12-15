@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InsightPanel, Matches } from "./Insights";
 import { TechnicalContext } from "./Evidence";
 import { Link } from "react-router-dom";
 import {
@@ -281,6 +282,7 @@ export function PrivateIssue({
           {t.context?.evidence.version === 1 && (
             <TechnicalContext value={t.context.evidence} />
           )}
+          <InsightPanel ticket={t} run={run} />
           <article>
             <h3 className="row">
               <MessageCircle />
@@ -316,6 +318,7 @@ export function PrivateIssue({
           </article>
         </div>
         <div>
+          <Matches ticket={t} run={run} />
           <article>
             <h3 className="row">
               <History />

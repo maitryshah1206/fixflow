@@ -2,7 +2,8 @@
   "name": "@fixflow/shared",
   "private": true,
   "exports": {
-    "./privacy": "./privacy.ts"
+    "./privacy": "./privacy.ts",
+    "./analysis": "./analysis.ts"
   },
   "type": "module",
   "scripts": {},

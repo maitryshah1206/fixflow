@@ -32,6 +32,12 @@ All 21 Vitest tests and five Playwright Edge scenarios passed on an isolated Pos
 
 The additional e2e/widget.spec.ts flow registered a test account, linked DemoMart, triggered HTTP 503 and checked the private ticket. It checked that no submission occurred before consent, no cookies or referrer accompanied the report and no synthetic gift note, query value or raw error detail appeared in the payload. It exercised masked layout removal, XHR capture, mobile delivery failure and host usability after cancellation. Browser screenshots are local ignored test artifacts.
 
+## Phase 4 verification
+
+The full local suite passed 29 Vitest tests and six Edge flows on a fresh PostgreSQL 18 cluster with both migrations. New coverage includes input filtering, strict schema generation, invalid and refused provider output, transient retries, missing credentials, usage limits, signature normalization, ranked candidates, cross-project denial, reversible links, stale analysis and retention of earlier results after failure.
+
+The e2e/analysis.spec.ts scenario simulates an initial failure, retries a local analysis, reloads persisted suggestions and links and unlinks two similar tickets. Playwright explicitly sets mock mode on its API server. Provider tests use synthetic responses and never require an OpenAI key. A real provider request and hosted CI were not run.
+
 ## Future coverage
 
-Test production proxy behavior, AI retries, duplicate ordering, concurrent edits, assistive technology and the complete DemoMart reporting path.
+Test production proxy behavior, concurrent edits, an authorized live provider smoke test, assistive technology and the complete DemoMart reporting path.

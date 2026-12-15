@@ -32,3 +32,12 @@ Build output contains non-blocking Rollup warnings about annotations in Zod depe
 - A mask is more conservative than capturing raw DOM pixels. The resulting screenshot is schematic and cannot show exact colors or text clipping. Reviewers should treat it as a layout hint.
 - Origin allowlisting and rate limits are abuse controls for a public endpoint. The public key does not establish reporter identity. Limit counters are per process. Private facts can still be typed into free text, so host privacy notices, retention decisions and moderation remain release considerations.
 - The application observes Fetch and XMLHttpRequest calls made after initialization. Host code that replaces these APIs or cached their earlier references may reduce coverage. Only Edge was exercised locally.
+
+## Phase 4 review
+
+- Reviewed migration SQL before deploying it to the dedicated development cluster. Both migrations also ran on a fresh disposable PostgreSQL 18 instance.
+- The member-initiated endpoint keeps external calls outside database transactions and rechecks membership and issue version before saving. Widget ingestion is independent of OpenAI availability.
+- The provider receives only a filtered projection. User-entered prose is still untrusted and filters can miss sensitive information. Review the explicit input preview before enabling external processing.
+- Retry and in-flight controls reduce repeated provider work. Per-process limits cannot enforce a global spending budget across restarts or multiple instances.
+- Similarity is an uncalibrated ranking. Manual links do not merge records. Existing manual reports without a signature can match by text. Same-project validation lives in the API.
+- Inspected the private analysis and match panels in an Edge screenshot. Production provider access, real response quality and live latency were not measured.

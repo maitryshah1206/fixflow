@@ -63,29 +63,41 @@ export const guard: RequestHandler = (req, res, next) => {
   }
   next();
 };
-type Action = (
+type Action<T> = (
   tx: Prisma.TransactionClient,
   user: Account,
   req: Request,
-) => Promise<unknown>;
-export function authenticated(action: Action, status = 200): RequestHandler {
+) => Promise<T>;
+
+// Provider calls use two short transactions so network latency never holds a DB connection.
+export async function inSession<T>(
+  req: Request,
+  res: Response,
+  action: Action<T>,
+) {
+  const tokenHash = sessionHash(req);
+  if (!tokenHash) throw new HttpError(401, "Please log in.");
+  return database().$transaction(
+    async (tx) => {
+      const session = await tx.session.findUnique({
+        where: { tokenHash },
+        include: { user: { select: profile } },
+      });
+      if (!session || session.expiresAt <= new Date()) {
+        clear(res);
+        throw new HttpError(401, "Please log in again.");
+      }
+      return action(tx, session.user, req);
+    },
+    { isolationLevel: "Serializable" },
+  );
+}
+export function authenticated(
+  action: Action<unknown>,
+  status = 200,
+): RequestHandler {
   return async (req, res) => {
-    const tokenHash = sessionHash(req);
-    if (!tokenHash) throw new HttpError(401, "Please log in.");
-    const result = await database().$transaction(
-      async (tx) => {
-        const session = await tx.session.findUnique({
-          where: { tokenHash },
-          include: { user: { select: profile } },
-        });
-        if (!session || session.expiresAt <= new Date()) {
-          clear(res);
-          throw new HttpError(401, "Please log in again.");
-        }
-        return action(tx, session.user, req);
-      },
-      { isolationLevel: "Serializable" },
-    );
+    const result = await inSession(req, res, action);
     res.status(status).json(result);
   };
 }

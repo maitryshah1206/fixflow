@@ -108,3 +108,57 @@
   height: auto;
   min-height: 40px;
 }
+.triage section {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.triage section strong {
+  font-size: 17px;
+}
+.triage section li {
+  margin: 4px 0;
+}
+.triage section ul,
+.triage section ol {
+  list-style: disc;
+  margin: 8px 0 18px;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.triage section ol {
+  list-style: decimal;
+}
+.triage details {
+  margin-top: 15px;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.triage pre {
+  max-height: 220px;
+  overflow: auto;
+}
+.triage p[role="alert"] {
+  color: #dc2626;
+}
+.matches .match {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 14px;
+}
+.match a {
+  font-weight: 600;
+}
+.match > .row {
+  margin: 9px 0 2px;
+}
+.match .btn {
+  height: 32px;
+  font-size: 12px;
+  padding: 0 10px;
+}
+.match .btn svg {
+  width: 14px;
+}

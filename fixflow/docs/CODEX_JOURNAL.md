@@ -63,3 +63,21 @@ The disposable PostgreSQL run migrated and seeded twice, passed 21 Vitest tests 
 ## Document, ship preparation and automate
 
 Added WIDGET.md and updated README, API, architecture, database, release, progress, review, testing and contributor guidance. npm run dev and npm run test:e2e build the script first. Existing workflow commands include the new checks. No remote CI or deployment was run. Phase 4 is structured AI analysis and same-project duplicate suggestions.
+
+## 15 December 2026 · Phase 4 · Understand and plan
+
+Reviewed the shared contract, issue controllers, private UI, seed and prior progress. Checked the official OpenAI structured output and PostgreSQL trigram references. Selected explicit member-triggered provider calls to avoid generating costs on public reports. Kept the no-key path local and labeled. Planned an additive migration using existing signature, relationship and analysis storage.
+
+## Build · Structured analysis and matching
+
+Added packages/shared/analysis.ts, API services/analysis.ts and services/similarity.ts, a pg_trgm migration and private routes in controllers/bugs.ts. The widget records failure signatures without sending evidence externally. Two short transactions check access around analysis. Implemented input minimization, strict provider JSON Schema, result validation, throttling, retries and invalidation on source edits.
+
+Connected Insights.tsx, PrivateIssue.tsx and remote.ts to stored results and related reports. Added a provider input preview, local mode labels, retry controls, three ranked suggestions, manual linking by candidate or number and unlinking. Applied the reviewed migration to the dedicated development database on port 55467. Prisma reported both migrations current.
+
+## Test and review
+
+Added analysis.test.ts, triage.test.ts and e2e/analysis.spec.ts. The isolated Windows suite ran two migrations, seeded twice, passed 29 Vitest tests and six Edge scenarios and removed its test cluster. Checked the triage screenshot, compiled API import, frontend availability and API liveness. Prisma generation and validation, ESLint, type checking and production builds passed. Existing pg deprecation and Rollup dependency warnings remain. No paid API request was made. Live response quality and hosted operation are unverified.
+
+## Document, ship preparation and automate
+
+Updated .env.example, README, AGENTS, API, architecture, database, deployment, testing, review, progress and user stories. Added AI_AND_DUPLICATES.md with the formula, privacy limits and setup. Playwright forces the integration API to mock mode. The existing workflow includes these suites. No remote CI run or deployment. Phase 5 remains the fuller DemoMart and analytics walkthrough.
