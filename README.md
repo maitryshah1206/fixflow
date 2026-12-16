@@ -25,17 +25,21 @@ The video uses the live sites, synthetic reports and AI narration. English capti
 
 ## Run the judge demo
 
-1. Register with synthetic details and create a project. Go to Integration, allow DemoMart and choose Browse catalog. Launching from Integration connects the shop to your project.
+**For a quick preview**, [open the sample dashboard](https://fixflow-ms1206.vercel.app/app). It uses local sample data and needs no account.
+
+**For the end-to-end demo**, [check API readiness](https://fixflow-ms1206.vercel.app/api/ready) first. The free Render service can return a temporary 503 after inactivity. If you see a startup screen, wait a minute and refresh until you see `{"status":"ready"}`. The checkout 503 in step 2 is intentional.
+
+1. [Register](https://fixflow-ms1206.vercel.app/register) with synthetic details and create a project. Go to Integration, allow DemoMart and choose Browse catalog. Launching from Integration connects the shop to your project.
 2. Add Studio 01 headphones, use FLOW10 and place the order. Wait for the simulated 503. Open Report a bug, review the evidence, consent and send.
 3. Repeat to test matching. Return to Issues, link the reports, analyze, comment and resolve one. Filter Analytics by DemoMart.
 
-The hosted demo uses labeled mock analysis. Render may take time to wake. Use synthetic data only.
+The hosted demo uses labeled mock analysis. Use synthetic data only.
 
 ![Architecture of the public widget and private project paths](fixflow/docs/submission/architecture.svg)
 
 ## Submission materials
 
-[Download the Codex evidence ZIP](fixflow/docs/FixFlow-Evidence-Pack.zip) for the PDF, journal, screenshots, diagram, captions, video link, script and CSV ledgers. The MP4 is a separate download.
+[Download the Codex evidence ZIP](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/FixFlow-Evidence-Pack.zip) for the PDF, journal, screenshots, diagram, captions, video link, script and CSV ledgers. The MP4 is a separate download.
 
 - [Project description and judge Q&A](fixflow/docs/SUBMISSION.md) · [Three-minute narration and shot list](fixflow/docs/submission/demo-script.md)
 - [Widget](fixflow/docs/submission/widget.png) · [Resolved ticket](fixflow/docs/submission/triaged.png) · [Analytics](fixflow/docs/submission/analysis-store.png)
