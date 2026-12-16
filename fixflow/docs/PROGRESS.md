@@ -63,8 +63,9 @@
 - [ ] Live provider verification is pending explicit authorization for a paid request. Offline provider doubles passed.
 - [ ] Manual assistive technology, physical device and forced-color review remain open.
 
-## Pending
+## Hosted release
 
-- [ ] Free-only deployment approved. Signed into four dashboards. Private GitHub repository and Neon Free database created. Git push authorization, Render connection, hosted CI, migrations and live verification remain pending. Hackathon submission is excluded.
+- [x] Deployed f1f1a06 on Vercel Hobby, Render Free and Neon Free. [GitHub Actions](https://github.com/maitryshah1206/fixflow/actions/runs/49741192800) passed. [Live browser checks](TESTING.md#hosted-rehearsal) passed on 16 December 2026.
+- [ ] Hackathon submission awaits separate approval.
 
 See [roadmap](ROADMAP.md) for the day-by-day plan.

@@ -1,5 +1,9 @@
 # FixFlow
 
+[FixFlow](https://fixflow-ms1206.vercel.app) · [DemoMart](https://demomart-ms1206.vercel.app) · [API readiness](https://fixflow-api-ms1206.onrender.com/ready)
+
+The hosted demo uses mock AI. Launch the store from Integration to route reports to your project.
+
 **Stop chasing bugs. Start fixing them.**
 
 [Two-page project brief](submission/FixFlow.pdf) · [Widget](submission/widget.png) · [Resolved ticket](submission/triaged.png) · [Analytics](submission/analysis-store.png)
@@ -48,8 +52,8 @@ After the talk, review eligible reports before deleting any. Reset shop clears o
 
 **What did Codex contribute?** See the [journal](CODEX_JOURNAL.md) for work on requirements, planning, implementation, testing, review, documentation, release preparation and automation.
 
-**What remains?** Hosted proxy checks, production privacy and retention policies, manual assistive technology testing and an authorized live provider check. No adoption or performance figures are claimed.
+**What remains?** Production privacy and retention policies, manual assistive technology testing and an authorized live provider check. No adoption or performance figures are claimed.
 
 ## Submission handoff
 
-Use the short description and project summary for form fields. Attach the PDF and approved synthetic screenshots if permitted. Verify the event's actual format, character limits, team details, repository access, live URL and any video requirements before submission. No repository URL, live link or recording is claimed here.
+Use the short description and project summary for form fields. Attach the PDF and approved synthetic screenshots if permitted. Verify the event's actual format, character limits, team details, repository access, live URL and any video requirements before submission. The repository remains private. No hackathon submission has been made.

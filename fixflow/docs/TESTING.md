@@ -61,3 +61,13 @@ The packaging check rejected HTTP and overlapping origins. The HTTPS example bui
 ## Future coverage
 
 Test production proxy behavior, concurrent edits, an authorized live provider smoke test, assistive technology and additional browsers.
+
+## Hosted rehearsal
+
+On 16 December 2026 a temporary Edge Playwright adaptation of e2e/widget.spec.ts passed against both public origins in 22.9 seconds. Run hosted checks manually with isolated synthetic records. Never target hosted data with the disposable database suite.
+
+1. Register a fresh synthetic owner. Create a private project, allow the DemoMart origin in Integration and use Browse catalog. Check Secure, HttpOnly and SameSite=Lax on the session without copying its value.
+2. Add Studio 01 headphones, apply FLOW10 and open checkout. Reload, enter a synthetic gift note and place the order. Wait for the network response before opening the widget. Confirm POST /api/checkout · 503 in the preview.
+3. Check consent gating, remove and re-add a masked screenshot, renew consent and submit. Check the report excludes the note, query, cookies and referrer. Inspect the stored ticket and masked layout.
+4. Retry checkout at mobile width. Wait for the new 503 and confirm it in the preview before sending a second report. Reload the original ticket, verify Matching error signature, link the issues, run mock analysis, post a comment and resolve. Reload to verify persistence.
+5. Filter Analytics to DemoMart. Open the group with two checkout failures and drill into the ticket. In Integration review only these two synthetic records, reset them and verify an empty issue list.

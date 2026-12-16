@@ -121,3 +121,9 @@ Updated .env.example, README, AGENTS, API, architecture, database, deployment, t
 ## Free-tier provisioning · 16 December 2026
 
 **Ship.** Verified GitHub Free with unused included Actions compute, Vercel Hobby, Render Hobby with 750 unused free instance hours, and Neon Free. Created the private maitryshah1206/fixflow repository and linked origin. Created Neon project fixflow in AWS Singapore with PostgreSQL only. Verified one database and one compute. Local Git Credential Manager had no authenticated GitHub account and a noninteractive Git access check failed. Render requested separate GitHub authorization. The source push, CI run, schema migration and hosted verification are still pending.
+
+## Hosted release · 16 December 2026
+
+**Ship, automate, test and document.** Pushed f1f1a06 to private main. GitHub Actions run 49741192800 passed. Render applied two Neon migrations. Verified both Vercel sites, direct and proxied readiness and widget delivery. Updated README, DEPLOYMENT, TESTING, SUBMISSION and PROGRESS.
+
+The first Edge rehearsal found a text match because the retry snapshot lacked the new response. Waiting for the second 503 and checking the preview yielded a matching signature. The repeat passed through linking, mock analysis, resolution, analytics and owner reset. Removed the temporary hosted harness to keep routine CI isolated. Two synthetic accounts and projects remain, including two reports from the first run. No paid AI call or hackathon submission. Review synthetic data retention separately.

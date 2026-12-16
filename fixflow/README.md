@@ -1,5 +1,9 @@
 # FixFlow
 
+[FixFlow](https://fixflow-ms1206.vercel.app) · [DemoMart](https://demomart-ms1206.vercel.app) · [API readiness](https://fixflow-api-ms1206.onrender.com/ready)
+
+For real tickets, register with synthetic details, create a project and open Integration. Allow DemoMart and choose Browse catalog. The sample workspace runs locally. The hosted API uses mock AI and may take a minute to wake up.
+
 **Stop chasing bugs. Start fixing them.**
 
 A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 7 packages both Vercel sites, the Render API and a Neon migration procedure. The local release rehearsal runs against compiled services and disposable PostgreSQL. See the [browser test guide](docs/TESTING.md). A separate local demo still works without a database. AI defaults to a clearly labeled local mock.
