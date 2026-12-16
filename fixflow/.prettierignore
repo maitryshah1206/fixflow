@@ -3,3 +3,5 @@ package-lock.json
 test-results
 playwright-report
 release
+# Preserve the historical wording and line breaks of the transcript.
+docs/submission/conversation.md

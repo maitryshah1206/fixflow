@@ -1,5 +1,9 @@
 # FixFlow
 
+**Project title** — FixFlow · AI-assisted bug reporting and resolution
+
+[GitHub repository](https://github.com/maitryshah1206/fixflow) · [Codex evidence pack](submission/FixFlow-Codex-Evidence.pdf) · [Architecture diagram](submission/architecture.svg) · [Timed video script](submission/demo-script.md)
+
 [FixFlow](https://fixflow-ms1206.vercel.app) · [DemoMart](https://demomart-ms1206.vercel.app) · [API readiness](https://fixflow-api-ms1206.onrender.com/ready)
 
 The hosted demo uses mock AI. Launch the store from Integration to route reports to your project.

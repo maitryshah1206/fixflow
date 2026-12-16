@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 646" role="img" aria-labelledby="title desc">
+<title id="title">FixFlow architecture</title>
+<desc id="desc">DemoMart reports enter a write-only API. Developers use the private API via Vercel. Express stores the report in Neon before optional analysis. The hosted demo uses mock analysis.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse"><path fill="#475569" d="M0 0 8 4 0 8Z"/></marker></defs>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#0f172a;font-size:19px} .tag{font-weight:bold;font-size:15px;letter-spacing:2px;fill:#4338ca}.title{font-size:26px;font-weight:bold}.sub{fill:#475569}.edge{fill:none;stroke:#475569;stroke-width:2.5;marker-end:url(#arrow)}</style>
+<rect width="1080" height="646" rx="24" fill="#f8fafc"/>
+<g fill="#fff" stroke="#cbd5e1" stroke-width="2"><rect x="26" y="24" width="496" height="148" rx="15"/><rect x="558" y="24" width="496" height="148" rx="15"/><rect x="26" y="471" width="496" height="150" rx="15"/><rect x="558" y="471" width="496" height="150" rx="15"/></g>
+<text x="50" y="57" class="tag">REPORTER  /  VERCEL</text><text x="50" y="91" class="title">DemoMart + Shadow DOM</text><text x="50" y="122">Review sanitized evidence and consent.</text><text x="50" y="148" class="sub">The public key identifies the project.</text>
+<text x="582" y="57" class="tag">DEVELOPER  /  VERCEL</text><text x="582" y="91" class="title">FixFlow workspace</text><text x="582" y="122">React, TypeScript and TanStack Query</text><text x="582" y="148" class="sub">Same-origin /api proxy · HTTP-only cookie</text>
+<path class="edge" d="M66 172V249"/><path class="edge" marker-start="url(#arrow)" d="M598 174V249"/>
+<text x="87" y="216">POST /reports/:key · write only</text><text x="619" y="216">Private requests and responses</text>
+<rect x="26" y="251" width="1028" height="141" rx="15" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="50" y="285" class="tag">RENDER  /  NODE.JS + EXPRESS</text><text x="50" y="321" class="title">Public ingestion</text><text x="50" y="354">Origin, size, rate and Zod checks</text>
+<path d="M540 275V366" stroke="#a5b4fc"/><text x="582" y="321" class="title">Private operations</text><text x="582" y="354">Session, membership and write guards</text>
+<path class="edge" marker-start="url(#arrow)" d="M66 394V469"/><path class="edge" marker-start="url(#arrow)" d="M598 394V469"/>
+<text x="87" y="437">Prisma · persist before analysis</text><text x="619" y="437">On demand · validated JSON</text>
+<text x="50" y="505" class="tag">NEON  /  POSTGRESQL</text><text x="50" y="540" class="title">Project data and evidence</text><text x="50" y="571">pg_trgm + normalized error signatures</text><text x="50" y="597" class="sub">Developers choose which reports to link.</text>
+<text x="582" y="505" class="tag">SERVER-SIDE ANALYSIS</text><text x="582" y="540" class="title">Mock mode on the live demo</text><text x="582" y="571">Optional OpenAI provider · Zod validation</text><text x="582" y="597" class="sub">Retry analysis without losing the report.</text></svg>

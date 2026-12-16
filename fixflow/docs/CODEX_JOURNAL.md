@@ -131,3 +131,15 @@ The first Edge rehearsal found a text match because the retry snapshot lacked th
 ## Deployment hostname correction · 16 December 2026
 
 **Ship, test and document.** Published one project-level CDN rule on Vercel so the existing deployment benefits without a rebuild. Verified the reported registration link and a nested issues link with query and fragment in a signed-in browser. Signed-out requests reached Vercel SSO first. Empty registration requests reached validation on production (400) and failed origin checks for the deployment (403). Updated DEPLOYMENT and PROGRESS. No backend or protection settings changed.
+
+## Private browser judge rehearsal · 16 December 2026
+
+**Test and review.** Ran a temporary Playwright harness in fresh Edge contexts against the public sites without a Vercel login. The first attempt timed out waiting for the catalog tab. Adjusted the test to recognize decorated labels and the new page event. The second run passed from Get started free through registration, project setup, Integration, FLOW10, two simulated checkout failures and two accepted reports. Verified consent gating, masked layout, absence of the synthetic note and cookie in submissions, signature matching, issue linking, mock analysis, commenting, resolution, reload and analytics drilldown.
+
+After logout a new private context confirmed the saved resolution, comment and link after login. Owner reset removed the two rehearsal reports. Verified the empty list, final logout and no uncaught page errors. Two synthetic accounts and empty projects remain. Removed the temporary harness. No application defect reproduced or deployment required.
+
+## Evidence and presentation · 16 December 2026
+
+**Document, review and ship preparation.** Indexed the eight stages against Git history and the passing release workflow. Prepared the repository landing page, submission links, architecture SVG, timed video narration, refreshed brief and a searchable evidence PDF. Reused three synthetic rehearsal screenshots. Extracted the main thread's public-facing messages and metadata into docs/submission. Excluded internal content and masked local paths and provider dashboards. Kept the original logs outside the repository.
+
+The snapshot stops at the evidence request so an unfinished turn cannot skew totals. scripts/evidence.mjs reconciled 681 response records and 666 tool calls against 13 completed turns. Reviewed thumbnails of the opening eight pages and verified the two-page brief. The repository stays private. Recording the video, granting judge access and submitting remain separate actions.
