@@ -117,3 +117,7 @@ Updated .env.example, README, AGENTS, API, architecture, database, deployment, t
 ## Deployment attempt · 16 December 2026
 
 **Ship and automate.** Received authorization for free-tier hosting and GitHub Actions only. Checked Git status, remote configuration, provider tooling and dashboards. The local checkout had no remote and all four services required sign-in. Updated DEPLOYMENT.md and PROGRESS.md to distinguish access requirements from deployment approval. No remote resource, Actions run, live test or hackathon submission was completed.
+
+## Free-tier provisioning · 16 December 2026
+
+**Ship.** Verified GitHub Free with unused included Actions compute, Vercel Hobby, Render Hobby with 750 unused free instance hours, and Neon Free. Created the private maitryshah1206/fixflow repository and linked origin. Created Neon project fixflow in AWS Singapore with PostgreSQL only. Verified one database and one compute. Local Git Credential Manager had no authenticated GitHub account and a noninteractive Git access check failed. Render requested separate GitHub authorization. The source push, CI run, schema migration and hosted verification are still pending.

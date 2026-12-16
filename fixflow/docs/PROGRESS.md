@@ -65,6 +65,6 @@
 
 ## Pending
 
-- [ ] Free-only deployment approved. Account sign-in, GitHub remote, hosted CI, provisioning and live demo verification remain pending. Hackathon submission is excluded.
+- [ ] Free-only deployment approved. Signed into four dashboards. Private GitHub repository and Neon Free database created. Git push authorization, Render connection, hosted CI, migrations and live verification remain pending. Hackathon submission is excluded.
 
 See [roadmap](ROADMAP.md) for the day-by-day plan.

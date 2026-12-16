@@ -1,6 +1,6 @@
 # Release runbook
 
-Free-tier deployment of the FixFlow hackathon demo is approved. Paid services, paid overages, paid AI calls and hackathon submission are outside this authorization. Keep the source repository private unless public source sharing is approved. The deployment attempt reached sign-in on GitHub, Vercel, Render and Neon. No Git remote was configured. Hosted CI, provisioning and live verification remain pending.
+Free-tier deployment of the FixFlow hackathon demo is approved. Paid services, paid overages, paid AI calls and hackathon submission are outside this authorization. Keep the source repository private unless public source sharing is approved. The private [GitHub repository](https://github.com/maitryshah1206/fixflow) is configured as origin. The [Neon Free project](https://console.neon.tech/app/projects/hidden-pond-62100943/branches/br-polished-darkness-bittzso9) has one database and compute in AWS Singapore. Use the Singapore region for Render if available. The source push, hosted CI, migrations, API and site deployments and live verification remain pending.
 
 ## Free-only deployment checks
 
