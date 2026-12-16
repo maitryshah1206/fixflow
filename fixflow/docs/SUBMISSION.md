@@ -2,7 +2,11 @@
 
 [Download the final demo video](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4) · [English captions](submission/FixFlow-Demo.srt) · [Evidence archive](https://github.com/maitryshah1206/fixflow/blob/main/fixflow/docs/FixFlow-Evidence-Pack.zip)
 
-**Project title** — FixFlow · AI-assisted bug reporting and resolution
+| Submission field                         | Details                                                                                |
+| ---------------------------------------- | -------------------------------------------------------------------------------------- |
+| Project Title                            | FixFlow — AI-Powered Bug Reporting and Resolution Platform                             |
+| GitHub Repository Link                   | [https://github.com/maitryshah1206/fixflow](https://github.com/maitryshah1206/fixflow) |
+| Live Project URL / Runnable Release Link | [https://fixflow-ms1206.vercel.app](https://fixflow-ms1206.vercel.app)                 |
 
 [GitHub repository](https://github.com/maitryshah1206/fixflow) · [Codex evidence pack](submission/FixFlow-Codex-Evidence.pdf) · [Architecture diagram](submission/architecture.svg) · [Timed video script](submission/demo-script.md)
 

@@ -134,10 +134,16 @@ h3,h2{break-after:avoid}pre{font:9.7pt/1.4 "Segoe UI",Arial;white-space:pre-wrap
 html += page(
   "GEEKSFORGEEKS HACKATHON &nbsp; / &nbsp; 15–16 DEC 2026",
   "Codex Evidence Pack",
-  `<h2>FixFlow · Stop chasing bugs. Start fixing them.</h2>
+  `<aside>
+<b>Project Title</b><br>FixFlow — AI-Powered Bug Reporting and Resolution Platform
+<p><b>GitHub Repository Link</b><br><a href="${repo}">${repo}</a></p>
+<b>Live Project URL / Runnable Release Link</b><br><a href="https://fixflow-ms1206.vercel.app">https://fixflow-ms1206.vercel.app</a>
+</aside>
+<h2>Stop chasing bugs. Start fixing them.</h2>
 <p>“Checkout failed” leaves a developer guessing. FixFlow lets a shopper review a sanitized record of the failed request and send it with a short description. The team receives a private ticket with the checkout route, HTTP status and optional masked layout.</p>
 <p>Developers can link similar issues, review suggested investigations, discuss a fix and track resolution. Captured facts stay separate from possible causes. The public demo uses mock AI. The optional OpenAI provider was tested with doubles.</p>
-<aside><b>Try the deployed project</b><br><a href="https://fixflow-ms1206.vercel.app">https://fixflow-ms1206.vercel.app</a><br>Register with synthetic details, create a project, open Integration, allow DemoMart and choose Browse catalog. Apply FLOW10, place an order and wait for the simulated 503 before reporting it. Return to Issues to triage the report.</aside>
+<h2>Try the live workflow</h2>
+<p>Register with synthetic details, create a project, open Integration, allow DemoMart and choose Browse catalog. Apply FLOW10, place an order and wait for the simulated 503 before reporting it. Return to Issues to triage the report.</p>
 <h2>How to audit this pack</h2>
 <p>Page 2 maps the eight stages to code and documentation. Page 3 explains the architecture. Pages 4–6 show actual rehearsal screenshots. Page 7 summarizes telemetry. Page 8 links to the demo video and captions. The appendix covers the conversation through the final packaging request.</p>
 <p><a href="${repo}">GitHub repository</a> · <a href="${repo}/actions/runs/49741192800">Passing workflow for f1f1a06</a> · <a href="${repo}/blob/main/fixflow/docs/CODEX_JOURNAL.md">Journal</a></p>

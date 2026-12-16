@@ -1,4 +1,4 @@
-# FixFlow · AI-assisted bug reporting and resolution
+# FixFlow — AI-Powered Bug Reporting and Resolution Platform
 
 **Stop chasing bugs. Start fixing them.**
 

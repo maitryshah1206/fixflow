@@ -153,3 +153,7 @@ The snapshot stops at the evidence request so an unfinished turn cannot skew tot
 ## Public release review · 16 December 2026
 
 **Review and documentation.** Public source sharing was authorized separately from hackathon submission. Reviewed the tracked file inventory, Git metadata, deployment references, transcript, ledgers, screenshots and media. Gitleaks 8.28.0 reported no findings across the 13 pre-release commits or the two extracted evidence ZIP versions. The database URLs in the workflow and example environment target local test services. Removed provider dashboard links from the current guide. Historical identifiers and earlier statements about repository visibility remain in history. The public widget key is an identifier. It does not grant private project access. Kept historical conversation records intact and updated the handoff instructions.
+
+## Submission fields · 16 December 2026
+
+**Document.** Aligned the project title in the repository README, submission guide and evidence PDF. Added the public repository and production URL as visible, clickable links on page one. The recorded development telemetry retains its original cutoff.
