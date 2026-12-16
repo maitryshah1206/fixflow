@@ -51,6 +51,13 @@
 - [x] Widget privacy review, immediate dismissal cleanup and API headers
 - [x] 33 Vitest and 17 browser tests across Edge, Firefox and WebKit. See [coverage](ACCESSIBILITY.md).
 
+## Phase 7 completed locally
+
+- [x] Render Blueprint with readiness probe, two Vercel bundles and Neon migration and rollback guide
+- [x] CI checks and manual review artifact workflow with no automatic publishing
+- [x] Compiled application rehearsal on disposable PostgreSQL with mock AI
+- [x] [Judge PDF](submission/FixFlow.pdf), screenshots, [submission text and timed walkthrough](SUBMISSION.md)
+
 ## In progress
 
 - [ ] Live provider verification is pending explicit authorization for a paid request. Offline provider doubles passed.
@@ -58,6 +65,6 @@
 
 ## Pending
 
-- [ ] Phase 7 · Run hosted CI, obtain authorization for staging, verify deployment and rehearse submission
+- [ ] After approval, run hosted CI, provision staging, verify final domains, then separately authorize publication and hackathon submission
 
 See [roadmap](ROADMAP.md) for the day-by-day plan.

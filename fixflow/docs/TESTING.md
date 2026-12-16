@@ -50,6 +50,14 @@ The final isolated run passed 33 Vitest tests and 17 Playwright scenarios. Edge 
 
 The regression suite checks both directions of keyboard traversal, Escape and focus return, daily counts, theme synchronization, private action exclusion, same-origin request filtering and evidence captured immediately after closing the widget. Both migrations, repeated seeding, Prisma generation and validation, lint, type checking and all workspace builds passed locally.
 
+## Phase 7 release rehearsal
+
+The isolated script now runs the compiled server and generated static sites. npm run release:local emits loopback settings. Playwright starts scripts/serve-site.mjs for each site to exercise the generated proxy destinations, SPA refresh and public headers. This approximates provider routing. The development servers remain independent. The non-database command still runs the sample tests through Vite.
+
+The Windows rehearsal passed 35 Vitest checks and 17 browser scenarios. The linked checkout flow uses production Secure HttpOnly cookies, a cart and coupon, consent, a masked layout, delivery failure and recovery, two matching reports, reversible linking, mock analysis, discussion, a persisted resolution, analytics drill-down and owner cleanup. The final walkthrough and synthetic images are in [submission materials](SUBMISSION.md). Run npm run submission:pdf with Edge on Windows or Chromium on Linux to regenerate the two-page brief from the curated screenshots.
+
+The packaging check rejected HTTP and overlapping origins. The HTTPS example build passed with reserved .invalid domains. It checks compiled scripts for the intended origins, local endpoint defaults, database URI markers and secret variable names. This is a limited check. Inspect every release artifact before publishing.
+
 ## Future coverage
 
 Test production proxy behavior, concurrent edits, an authorized live provider smoke test, assistive technology and additional browsers.

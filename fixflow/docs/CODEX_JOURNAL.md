@@ -103,3 +103,13 @@ Updated .env.example, README, AGENTS, API, architecture, database, deployment, t
 **Document and automate.** Updated both workflow paths to install three browser engines. Added docs/ACCESSIBILITY.md, updated README, AGENTS, TESTING, WIDGET and CODE_REVIEW. No hosted workflow, deployment or paid service was invoked.
 
 **Final verification and ship preparation.** Both migrations and repeat seeding passed. All 33 Vitest checks and all 17 Playwright cases passed on the final isolated run (9 Edge, 4 Firefox, 4 WebKit). The configured axe scans found no violations on the selected pages. Prisma generation and validation, ESLint, TypeScript and production builds passed. Remaining work includes physical devices, screen readers, the pg deprecation and Phase 7 release rehearsal.
+
+## 16 December 2026 · Phase 7
+
+**Understand and plan.** Checked the deployment notes, Node runtime, session origin rules, Vite proxy and widget request capture. The previous static rewrite lacked the private API proxy. DemoMart needed same-origin endpoints outside Vite. Reviewed official Vercel, Render, Neon and Actions documentation linked in DEPLOYMENT.md.
+
+**Build.** Added render.yaml, scripts/sites.mjs and scripts/serve-site.mjs. Replaced the SPA-only Vercel file with two generated site configurations. Added production settings checks, GET /ready and the four simulation responses. Updated Playwright and e2e/widget.spec.ts to exercise the production server and a single linked reporting and resolution flow.
+
+**Test and review.** A syntax check caught a missing loop brace in the local proxy. A hosted bundle check found a localhost example in Workspace.tsx. Corrected both. Verified the origin guards with HTTP and overlapping inputs and packaged two sites using reserved HTTPS domains. Parsed both workflows and the Blueprint locally. The compiled rehearsal passed 35 Vitest checks and 17 Playwright cases with disposable PostgreSQL, mock AI, both migrations and two seed runs. Prisma validation, lint, type checking and production builds passed. Checked the local API and proxied readiness routes. The pg driver and Rollup annotation warnings remain non-blocking.
+
+**Document, ship preparation and automate.** Updated both workflows, AGENTS, README, .env.example, progress and engineering guides. Added the release runbook, submission copy, three-minute script, synthetic screenshots and a locally rendered two-page PDF. Manual CI packaging uses public origins only and never invokes a deployment. No remote CI, provider provisioning, live OpenAI request, publication or contest submission took place. Final domains, proxy behavior, hosted rollback, event fields and approvals remain outstanding.

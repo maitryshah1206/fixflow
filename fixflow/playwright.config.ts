@@ -24,10 +24,14 @@ export default defineConfig({
   webServer: integration
     ? [
         {
-          url: "http://localhost:4091/health",
-          command: "npm run dev -w api",
+          url: "http://localhost:4091/ready",
+          command: "npm start -w api",
+          timeout: 120000,
           env: {
             PORT: "4091",
+            NODE_ENV: "production",
+            BIND_HOST: "localhost",
+            TRUST_PROXY_HOPS: "0",
             DEMOMART_ORIGIN: "http://localhost:5192",
             WEB_ORIGIN: baseURL,
             AI_MODE: "mock",
@@ -36,20 +40,11 @@ export default defineConfig({
         },
         {
           url: baseURL,
-          command: "npm run dev -w web -- --port 5191",
-          env: {
-            API_TARGET: "http://localhost:4091",
-            VITE_WIDGET_URL: "http://localhost:4091/widget.js",
-            VITE_DEMO_ORIGIN: "http://localhost:5192",
-          },
+          command: "node scripts/serve-site.mjs web",
         },
         {
           url: "http://localhost:5192",
-          command: "npm run dev -w demo -- --port 5192 --strictPort",
-          env: {
-            VITE_WIDGET_URL: "http://localhost:4091/widget.js",
-            VITE_WEB_ORIGIN: baseURL,
-          },
+          command: "node scripts/serve-site.mjs demo",
         },
       ]
     : {

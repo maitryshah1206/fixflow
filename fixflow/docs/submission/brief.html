@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FixFlow | GeeksforGeeks hackathon</title>
+    <style>
+      @page {
+        size: 210mm 297mm;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+        margin: 0;
+        color: #0f172a;
+        background: #edf0f8;
+      }
+      main {
+        background: white;
+        margin: auto;
+        width: min(100%, 210mm);
+        padding: 13mm 16mm;
+        break-after: page;
+      }
+      main:last-child {
+        break-after: auto;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        font-size: 24px;
+        font-weight: 750;
+        letter-spacing: -1px;
+      }
+      header img {
+        width: 34px;
+      }
+      small,
+      footer {
+        font-size: 12px;
+        color: #4c5b75;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+      }
+      small {
+        margin-left: auto;
+        text-align: right;
+      }
+      h1,
+      h2 {
+        font-size: 48px;
+        letter-spacing: -2px;
+        line-height: 1.07;
+        margin: 32px 0 18px;
+      }
+      h2 {
+        font-size: 36px;
+      }
+      em {
+        color: #4f46e5;
+        font-style: normal;
+      }
+      p {
+        color: #394964;
+        margin: 12px 0 18px;
+      }
+      figure {
+        margin: 18px 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        border: 1px solid #dae0ee;
+        border-radius: 12px;
+      }
+      figcaption {
+        font-size: 13px;
+        margin-top: 8px;
+        color: #48566e;
+      }
+      footer {
+        border-top: 1px solid #d9e0ec;
+        padding-top: 14px;
+        justify-content: space-between;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        align-items: center;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 6px;
+      }
+      section p {
+        font-size: 15px;
+        margin: 0 0 20px;
+      }
+      aside {
+        background: #eef1ff;
+        padding: 17px 20px;
+        border-radius: 10px;
+        margin-bottom: 22px;
+        font-size: 14px;
+      }
+      @media screen and (max-width: 650px) {
+        main {
+          padding: 24px;
+        }
+        section {
+          display: block;
+        }
+        h1 {
+          font-size: 38px;
+        }
+      }
+      @media print {
+        main {
+          height: 296.8mm;
+        }
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../../apps/web/public/logo.svg" alt="" />FixFlow<small
+          >GEEKSFORGEEKS HACKATHON</small
+        >
+      </header>
+      <h1>Stop chasing bugs.<br /><em>Start fixing them.</em></h1>
+      <p>
+        “Checkout failed for me.” A developer still needs to know where it
+        happened, what the shopper did and which request failed. FixFlow lets
+        the shopper review those details and send them with the report.
+      </p>
+      <figure>
+        <img
+          src="widget.png"
+          alt="DemoMart report preview listing Place order and POST /api/checkout with status 503"
+        />
+        <figcaption>
+          DemoMart simulation. The gift note stays on the page. The optional
+          layout preview uses shapes without text or images.
+        </figcaption>
+      </figure>
+      <h3>What the developer receives</h3>
+      <p>
+        The ticket records the checkout path, browser, Place order action and
+        HTTP 503. A developer can investigate the checkout service without
+        asking the shopper to open developer tools.
+      </p>
+      <footer>
+        <span>FIXFLOW &nbsp; / &nbsp; REPORTING</span
+        ><span>01 &nbsp; / &nbsp; 02</span>
+      </footer>
+    </main>
+    <main>
+      <header>
+        <img src="../../apps/web/public/logo.svg" alt="" />FixFlow<small
+          >ENGINEERING WALKTHROUGH</small
+        >
+      </header>
+      <h2>Two reports point to <em>one request</em></h2>
+      <section>
+        <figure>
+          <img
+            src="triaged.png"
+            alt="Resolved FixFlow ticket with linked issue, captured evidence, mock suggestions and discussion"
+          />
+        </figure>
+        <div>
+          <h3>What happened?</h3>
+          <p>
+            Both simulated attempts returned HTTP 503 on the same checkout
+            request. PostgreSQL compares text and normalized error signatures
+            within the project. A developer decides whether to link the tickets.
+          </p>
+          <h3>What should we check?</h3>
+          <p>
+            The ticket separates observations from possible causes. An upstream
+            timeout is one hypothesis. The next step is to check service logs
+            and reproduce the request.
+          </p>
+          <h3>How does AI fit?</h3>
+          <p>
+            The rehearsal uses a labeled local mock. In live mode, the server
+            requests structured OpenAI output and validates it with Zod. A
+            failed analysis leaves the original report available for retry.
+          </p>
+          <h3>How does the team follow up?</h3>
+          <p>
+            Developers comment, record a resolution and inspect related reports
+            from the analytics view. This rehearsal recorded two reports and one
+            resolution.
+          </p>
+        </div>
+      </section>
+      <aside>
+        <strong>Built and tested locally</strong><br />React and TypeScript
+        workspace, Shadow DOM widget, Express API and PostgreSQL with Prisma.
+        The release rehearsal ran 35 unit and integration tests and 17 browser
+        scenarios across Edge, Firefox and WebKit.
+      </aside>
+      <footer>
+        <span>FIXFLOW &nbsp; / &nbsp; TRIAGE</span
+        ><span>02 &nbsp; / &nbsp; 02</span>
+      </footer>
+    </main>
+  </body>
+</html>

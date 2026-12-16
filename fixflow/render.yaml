@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: fixflow-api
+    runtime: node
+    rootDir: fixflow
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build:server
+    startCommand: npm start -w api
+    healthCheckPath: /ready
+    envVars:
+      - key: NODE_VERSION
+        value: "24.21.0"
+      - key: NODE_ENV
+        value: production
+      - key: AI_MODE
+        value: mock
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: DEMOMART_ORIGIN
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"

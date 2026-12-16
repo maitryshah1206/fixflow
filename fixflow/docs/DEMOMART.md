@@ -16,7 +16,7 @@ Use fictional descriptions and a dedicated private project. No credit card, deli
 | Coupon     | Apply coupon          | POST /api/coupon returns 422                     |
 | Image      | View a product detail | GET /api/images returns 404 and shows a fallback |
 
-The simulation uses empty requests to Vite dev or preview middleware. Only the chosen failure runs. The receipt and gift note are transient. Session storage keeps the validated bag, delivery option, discount and simulation per tab and public project key. The widget does not need access to that storage.
+The simulation uses empty requests to Vite middleware during development and preview. The packaged shop forwards the same paths to the API's simulation routes. Only the chosen failure runs. The receipt and gift note are transient. Session storage keeps the validated bag, delivery option, discount and simulation per tab and public project key. The widget does not need access to that storage.
 
 ## Reset boundaries
 

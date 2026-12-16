@@ -2,6 +2,12 @@
 
 The Express base is http://localhost:4000. Vite proxies browser calls under /api and removes that prefix. GET /health returns service and status without accessing PostgreSQL. Protected routes require the opaque session cookie. Private write requests use the exact configured browser Origin and X-FixFlow header set to 1. Use application/json for bodies. The private JSON limit is 32 KB.
 
+## Release endpoints
+
+GET /ready runs a database check for the Bug signature column and pg_trgm similarity function. Expect HTTP 200 with status ready or 503 with status unavailable. It does not return connection details.
+
+The demo site forwards only POST /api/checkout, POST /api/cart, POST /api/coupon and GET /api/images to the matching /simulation/ paths. These public routes return empty 503, 409, 422 and 404 responses respectively. They do not make purchases or write tickets. The host widget submits separately after consent.
+
 ## Accounts
 
 | Method | Path           | Body or result                                                                                    |

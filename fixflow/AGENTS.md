@@ -19,3 +19,7 @@ Keep DemoMart state tab-scoped and use synthetic data. See docs/DEMOMART.md. Pre
 ## Phase 6
 
 Read docs/ACCESSIBILITY.md before changing navigation. Keep the shared drawer and synchronized theme controls. Run npx.cmd playwright install firefox webkit on Windows with Edge installed. Keep both CI files aligned. Run the Windows PostgreSQL script directly. Do not pipe pg_ctl through a persistent output capture process.
+
+## Phase 7
+
+Read docs/DEPLOYMENT.md and docs/SUBMISSION.md. Keep both CI paths aligned. npm run build:server generates Prisma and builds the API and widget. npm run release:local creates rehearsal bundles. npm run release:sites reads API_ORIGIN, WEB_ORIGIN and DEMOMART_ORIGIN from the shell and overwrites generated site output under release/hosted. Keep generated bundles out of Git. Review screenshots before updating docs/submission and use npm run submission:pdf to regenerate the brief. Publishing, remote provisioning, paid provider calls and submitting require explicit authorization.

@@ -53,3 +53,7 @@ The widget submission schema rejects client-provided source markers. Origin clas
 - Widget Fetch and XHR capture excludes other origins and embedded URL credentials. This deliberately omits APIs on separate subdomains. Actions from marked private regions are excluded along the composed event path. URL masking and schema checks still apply. The API defaults to no-store, nosniff and no-referrer headers.
 - The diagnostic vocabulary limits technical context. A prose filter cannot detect all personal information. Keep the consent preview, use synthetic examples and avoid adding raw text, credentials or request bodies to diagnostics.
 - The existing PostgreSQL driver concurrency deprecation needs a separate adapter compatibility review. No production permissions, rate limits or migration history were changed.
+
+## Phase 7 review
+
+Generated web and shop bundles isolate the private proxy from the four public simulation paths. The test proxy binds to localhost and checks a fixed upstream. The rehearsal exercises production cookie attributes on loopback. Provider routing, origin preservation, real TLS and client attribution still require staging checks. Only public sites are eligible for manual artifact upload. Credentials, database exports, local environment files and test traces are excluded from the configured artifact path.

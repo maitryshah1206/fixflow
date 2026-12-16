@@ -9,7 +9,7 @@ test("DemoMart reviews a frozen sanitized snapshot and sends it once to the corr
   page,
   context,
 }) => {
-  test.setTimeout(60000);
+  test.setTimeout(90000);
   page.setDefaultTimeout(12000);
   await page.goto("/register");
   await page.getByLabel("Name", { exact: true }).fill("Test owner");
@@ -25,10 +25,28 @@ test("DemoMart reviews a frozen sanitized snapshot and sends it once to the corr
   await expect(page.getByRole("link", { name: "Open DemoMart" })).toBeVisible({
     timeout: 10000,
   });
+  const session = (await context.cookies()).find(
+    (c) => c.name === "__Host-fixflow",
+  );
+  expect(session).toMatchObject({
+    secure: true,
+    httpOnly: true,
+    sameSite: "Lax",
+  });
   const opened = context.waitForEvent("page");
-  await page.getByRole("link", { name: "Open DemoMart" }).click();
+  await page.getByRole("link", { name: "Browse catalog" }).click();
   const host = await opened;
   const launch = host.getByRole("button", { name: "Report a bug" });
+  await expect(launch).toBeVisible();
+  await host.getByText("Studio 01 headphones").click();
+  await host
+    .getByRole("button", { name: "Add Studio 01 headphones to cart" })
+    .click();
+  await host.getByText("View cart").click();
+  await host.getByLabel("Coupon code").fill("FLOW10");
+  await host.getByRole("button", { name: "Apply coupon" }).click();
+  await host.getByRole("link", { name: "Checkout" }).click();
+  await host.reload();
   await expect(launch).toBeVisible();
   const reports: string[] = [];
   host.on("request", (r) => {
@@ -133,10 +151,31 @@ test("DemoMart reviews a frozen sanitized snapshot and sends it once to the corr
   await host.keyboard.press("Escape");
   await host.getByRole("button", { name: "Place order", exact: true }).click();
   await expect(host.getByText(/Checkout failed/)).toBeVisible();
+  await host.unroute("**/reports/*");
+  await launch.click();
+  await form.getByLabel("What went wrong?").fill("Checkout failed on retry");
+  await form.getByRole("checkbox").check();
+  await submit.click();
+  await expect(host.getByText("Report sent")).toBeVisible();
   await host.close();
+  await page.reload();
+  await expect(page.getByText("Matching error signature")).toBeVisible();
+  await page.getByRole("button", { name: "Link issue", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Unlink" })).toBeVisible();
+  await expect(page.getByText("Mock AI · Local")).toBeVisible();
+  await page.getByRole("button", { name: "Analyze issue" }).click();
+  await expect(page.getByText("Possible causes · Unconfirmed")).toBeVisible();
+  await page.getByLabel("Comment").fill("Reproduced in the demo store");
+  await page.getByText("Post comment").click();
+  await expect(page.getByText("Reproduced in the demo store")).toBeVisible();
+  await page.getByLabel("Issue status").selectOption("Resolved");
+  await expect(page.getByLabel("Issue status")).toHaveValue("Resolved");
+  await page.reload();
+  await expect(page.getByLabel("Issue status")).toHaveValue("Resolved");
+  await page.screenshot({ path: "test-results/triaged.png", fullPage: true });
   await page.getByRole("link", { name: "Analytics", exact: true }).click();
   await page.getByLabel("Report source").selectOption("demomart");
-  await page.getByText("POST /api/checkout · 503 (1)").click();
+  await page.getByText("POST /api/checkout · 503 (2)").click();
   await page.screenshot({
     path: "test-results/analysis-store.png",
     fullPage: true,
@@ -150,9 +189,9 @@ test("DemoMart reviews a frozen sanitized snapshot and sends it once to the corr
   ).toBeVisible();
   page.once("dialog", (d) => d.accept());
   await page
-    .getByRole("button", { name: "Delete reviewed reports (1)" })
+    .getByRole("button", { name: "Delete reviewed reports (2)" })
     .click();
-  await expect(page.getByText("DemoMart reports deleted · 1")).toBeVisible();
+  await expect(page.getByText("DemoMart reports deleted · 2")).toBeVisible();
   await page.getByRole("link", { name: "Issues", exact: true }).click();
   await expect(page.getByText("No issues yet")).toBeVisible();
 });

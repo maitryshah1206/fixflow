@@ -272,7 +272,11 @@ export default function Workspace() {
               {page === 4 && (
                 <article>
                   <h3>{project} · Installation preview</h3>
-                  <p>Example origin · http://localhost:5174</p>
+                  <p>
+                    Example origin ·{" "}
+                    {import.meta.env.VITE_DEMO_ORIGIN ||
+                      "http://localhost:5174"}
+                  </p>
                   <Snippet project={project} />
                   <p>
                     Public project keys identify incoming reports. Never place

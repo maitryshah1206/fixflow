@@ -20,7 +20,7 @@ A Vite library build emits one JavaScript IIFE for third-party pages. It reads t
 
 The widget holds bounded diagnostic arrays in memory. A frozen preview, an optional layout sketch and explicit consent precede submission. The API validates the public contract independently, applies origin checks and throttling, then creates a Bug, BugContext JSONB evidence and a BugActivity row together. Only the existing authenticated API returns ticket data. The integration guide is in WIDGET.md.
 
-The checkout simulation is a DemoMart Vite dev and preview middleware. For a static deployment a host function must supply the simulated HTTP 503. The full catalog, cart and reset remain Phase 5 work.
+Development and preview use Vite simulation middleware. The release build maps each DemoMart failure path to an empty response from the Express simulation routes. The shop remains a separate origin. The private web proxy removes /api before forwarding to Render. See [deployment](DEPLOYMENT.md).
 
 ## Phase 4 flow
 
