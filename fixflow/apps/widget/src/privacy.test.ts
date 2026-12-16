@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { it, expect } from "vitest";
 import { safePath, safeError, sensitive } from "@fixflow/shared/privacy";
 import { push, device } from "./capture";
@@ -31,4 +32,37 @@ it("rejects recognizable private text and bounds recent actions", () => {
   const items: number[] = [];
   for (let i = 0; i < 12; i++) push(items, i, 4);
   expect(items).toEqual([8, 9, 10, 11]);
+});
+it("excludes third-party requests and private actions from snapshots", async () => {
+  const { observe } = await import("./capture");
+  const original = window.fetch,
+    open = XMLHttpRequest.prototype.open;
+  try {
+    window.fetch = async () => new Response(null, { status: 503 });
+    const watch = observe(
+      document.createElement("div"),
+      new URL("/reports/test", location.href),
+    );
+    const button = document.createElement("button");
+    button.dataset.fixflowPrivate = "";
+    button.dataset.fixflowAction = "Place order";
+    document.body.append(button);
+    button.click();
+    button.remove();
+    await window.fetch("https://external.invalid/api/login");
+    const url = new URL("/api/login", location.href);
+    url.username = "synthetic";
+    await window.fetch(url);
+    await window.fetch("/reports/test");
+    await window.fetch("/api/checkout?name=hidden");
+    expect(watch.snapshot()).toMatchObject({
+      interactions: [],
+      failures: [{ method: "GET", route: "/api/checkout", status: 503 }],
+    });
+    watch.reset();
+    expect(watch.snapshot().failures).toEqual([]);
+  } finally {
+    window.fetch = original;
+    XMLHttpRequest.prototype.open = open;
+  }
 });

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { Moon, Sun, Copy, Check } from "lucide-react";
 export { Button } from "./components/ui/button";
@@ -11,18 +11,27 @@ export function Brand() {
     </Link>
   );
 }
+function subscribeTheme(update: () => void) {
+  window.addEventListener("fixflow-theme", update);
+  return () => window.removeEventListener("fixflow-theme", update);
+}
 export function Theme() {
-  const [dark, set] = useState(
+  const dark = useSyncExternalStore(subscribeTheme, () =>
     document.documentElement.classList.contains("dark"),
   );
   return (
     <button
       className="icon"
       aria-label="Toggle theme"
+      aria-pressed={dark}
       onClick={() => {
         document.documentElement.classList.toggle("dark", !dark);
-        localStorage.setItem("theme", dark ? "light" : "dark");
-        set(!dark);
+        try {
+          localStorage.setItem("theme", dark ? "light" : "dark");
+        } catch {
+          /* Session-only theme */
+        }
+        window.dispatchEvent(new Event("fixflow-theme"));
       }}
     >
       {dark ? <Sun /> : <Moon />}

@@ -95,6 +95,9 @@ export function observe(host: HTMLElement, endpoint: URL) {
     const url = new URL(raw, document.baseURI);
     if (
       !["http:", "https:"].includes(url.protocol) ||
+      url.origin !== location.origin ||
+      url.username ||
+      url.password ||
       (url.origin === endpoint.origin && url.pathname === endpoint.pathname)
     )
       return;
@@ -175,7 +178,11 @@ export function observe(host: HTMLElement, endpoint: URL) {
         if (
           !(target instanceof Element) ||
           target === host ||
-          target.closest(privateArea)
+          e
+            .composedPath()
+            .some(
+              (node) => node instanceof Element && node.matches(privateArea),
+            )
         )
           return;
         const button = target.closest('button,a,[role="button"]');

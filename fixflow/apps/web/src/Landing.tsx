@@ -124,10 +124,23 @@ export default function Landing() {
   const [menu, set] = useState(false);
   return (
     <main className="landing">
-      <header>
+      <header
+        onKeyDown={(e) => {
+          if (menu && e.key === "Escape") {
+            set(false);
+            e.currentTarget
+              .querySelector<HTMLButtonElement>('[aria-controls="landing-nav"]')
+              ?.focus();
+          }
+        }}
+      >
         <div className="wrap row spread">
           <Brand />
-          <nav className={menu ? "show" : ""} onClick={() => set(false)}>
+          <nav
+            id="landing-nav"
+            className={menu ? "show" : ""}
+            onClick={() => set(false)}
+          >
             <a href="#features">Features</a>
             <a href="#how">How it works</a>
             <Link to="/app">Live demo</Link>
@@ -149,8 +162,17 @@ export default function Landing() {
             <button
               className="mobile icon"
               aria-label="Navigation"
+              aria-controls="landing-nav"
               aria-expanded={menu}
-              onClick={() => set(!menu)}
+              onClick={() => {
+                set(!menu);
+                if (!menu)
+                  requestAnimationFrame(() =>
+                    document
+                      .querySelector<HTMLAnchorElement>("#landing-nav a")
+                      ?.focus(),
+                  );
+              }}
             >
               {menu ? <X /> : <Menu />}
             </button>

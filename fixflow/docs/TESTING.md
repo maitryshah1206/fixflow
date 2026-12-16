@@ -1,6 +1,6 @@
 # Verification
 
-Use Node 24, npm ci and npm run db:generate. Standard checks from fixflow are
+Use Node 24, npm ci and npm run db:generate. On Windows, use installed Edge for Chromium and run `npx.cmd playwright install firefox webkit` after npm ci. On Linux install all three engines. Standard checks from fixflow are
 
 ```powershell
 npm.cmd run lint
@@ -16,9 +16,9 @@ The default test commands skip PostgreSQL-only scenarios. To include them on Win
 .\\scripts\\test-postgres.ps1
 ```
 
-The script initializes a temporary cluster on 127.0.0.1 port 55468, overrides DATABASE_URL for the test process, applies the migration, runs the seed twice, enables FIXFLOW_DB_TESTS=1, runs Vitest and Playwright, stops the server and removes its temporary data. Pass -Bin to select another PostgreSQL bin directory. The browser suite starts dedicated servers on 4091, 5191 and 5192. The regular development ports remain independent.
+Run directly without piping the entire PowerShell script through Tee-Object. The child database process can keep a redirected output pipe open. The script initializes a temporary cluster on 127.0.0.1 port 55468, overrides DATABASE_URL for the test process, applies the migration, runs the seed twice, enables FIXFLOW_DB_TESTS=1, runs Vitest and Playwright, stops the server and removes its temporary data. Pass -Bin to select another PostgreSQL bin directory. The browser suite starts dedicated servers on 4091, 5191 and 5192. The regular development ports remain independent.
 
-For Linux CI, use a disposable PostgreSQL database, set DATABASE_URL and FIXFLOW_DB_TESTS=1, migrate, seed and install Chromium using npx playwright install --with-deps chromium. The workflows use a PostgreSQL service. Do not enable this flag against a shared or production database. Tests create synthetic records.
+For Linux CI, use a disposable PostgreSQL database, set DATABASE_URL and FIXFLOW_DB_TESTS=1, migrate, seed and install the browsers using `npx playwright install --with-deps chromium firefox webkit`. The workflows use a PostgreSQL service. Do not enable this flag against a shared or production database. Tests create synthetic records.
 
 ## Phase 2 results on Windows
 
@@ -43,6 +43,12 @@ The e2e/analysis.spec.ts scenario simulates an initial failure, retries a local 
 On Windows with the disposable PostgreSQL script, both migrations and two seeds succeeded. All 32 Vitest tests and 7 Playwright scenarios passed. Database test files run sequentially against the shared schema. Rate limits remain active. The reset suite exercises a changed revision, missing confirmation, permission checks, source isolation, project boundaries and a fresh empty reset.
 
 The linked checkout test verifies consent, stored 503 evidence, analytics drill-down and owner deletion. The standalone mobile purchase checks image, cart and coupon failures, retry, discount arithmetic, persistence, successful payment simulation and shop reset. See [manual steps](DEMOMART.md).
+
+## Phase 6 results on Windows
+
+The final isolated run passed 33 Vitest tests and 17 Playwright scenarios. Edge passed nine, Firefox four and WebKit four. See [accessibility scope](ACCESSIBILITY.md) for engine differences and the viewport matrix. Axe reported no violations for the configured rules on eight routes and the linked checkout reporter. This covers selected states only.
+
+The regression suite checks both directions of keyboard traversal, Escape and focus return, daily counts, theme synchronization, private action exclusion, same-origin request filtering and evidence captured immediately after closing the widget. Both migrations, repeated seeding, Prisma generation and validation, lint, type checking and all workspace builds passed locally.
 
 ## Future coverage
 

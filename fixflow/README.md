@@ -2,7 +2,7 @@
 
 **Stop chasing bugs. Start fixing them.**
 
-A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 5 adds an illustrated DemoMart store, source-aware analytics and reviewed demo cleanup. A separate local demo still works without a database. AI defaults to a clearly labeled local mock.
+A GeeksforGeeks hackathon project for turning short bug reports into developer tickets. Phase 6 improves keyboard navigation, mobile layouts and diagnostic privacy across the FixFlow and DemoMart workflows. See the [browser test guide](docs/TESTING.md). A separate local demo still works without a database. AI defaults to a clearly labeled local mock.
 
 ## Start in Windows PowerShell
 

@@ -125,8 +125,13 @@ export function Issues({
           </select>
         </div>
       )}
-      <div className="overflow-x-auto">
-        <table>
+      <div
+        className="overflow-x-auto"
+        role="region"
+        aria-label="Scrollable issues"
+        tabIndex={0}
+      >
+        <table aria-label="Issues">
           <thead>
             <tr>
               {["Issue", "Severity", "Status", "Assignee", "Created"].map(

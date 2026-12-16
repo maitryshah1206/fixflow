@@ -91,3 +91,15 @@ Updated .env.example, README, AGENTS, API, architecture, database, deployment, t
 **Test and review.** The first reset test shared the public limiter and got 429. Isolated it in demo-reset.test.ts. Parallel database suites then encountered a 409 conflict, so vitest.config.ts serializes database suites. Updated Playwright configuration and e2e/widget.spec.ts. Ran two migrations and repeated seeding in disposable PostgreSQL. All 32 Vitest and 7 Edge tests passed, including mobile checkout and the widget-to-analytics-to-reset path. Reviewed storefront, mobile checkout and analytics screenshots. Prisma generation and validation, lint, typecheck and all production builds passed. The pg client still emits a concurrent-query deprecation warning.
 
 **Document, ship preparation and automate.** Updated README, .env.example and the API, architecture, database, review, testing, progress, deployment and widget guides. Added DEMOMART.md. The new checks use existing workflow entry points. No hosted CI, deployment or paid provider request. Phase 6 covers accessibility and broader regression checks.
+
+## 16 December 2026 · Phase 6
+
+**Understand and plan.** Reviewed README, contributor guidance, the previous journal entry, progress, widget boundaries and the current browser setup. Added axe-core and Playwright Firefox and WebKit to complement Edge. Reserved disposable database scenarios for Chromium and ran the sample workflow on all three engines.
+
+**Build and review.** Changed apps/web/src navigation, theme, auth forms, Issues, Charts and CSS. Added useDrawer.ts to share keyboard and resize behavior. Updated apps/demo/src focus handling and small-screen layouts. In apps/widget/src/capture.ts restricted failure metadata to same-origin requests without URL credentials. Added API response headers and privacy tests. The same-origin choice reduces coverage for sites hosting their API on a different origin.
+
+**Test and fix.** Axe found avatar label mismatches. WebKit exposed differences in button focus and keyboard traversal. Restored dialog focus explicitly and made drawer tab order deterministic. Limited the test runner to two workers after a Firefox timeout. A redirected Windows cluster startup stalled, so the isolated test process was stopped, cleaned up and run directly. A further Edge run exposed a queued dialog close event clearing new evidence. Moved widget cleanup into dismissal and added a same-task error regression in e2e/widget.spec.ts.
+
+**Document and automate.** Updated both workflow paths to install three browser engines. Added docs/ACCESSIBILITY.md, updated README, AGENTS, TESTING, WIDGET and CODE_REVIEW. No hosted workflow, deployment or paid service was invoked.
+
+**Final verification and ship preparation.** Both migrations and repeat seeding passed. All 33 Vitest checks and all 17 Playwright cases passed on the final isolated run (9 Edge, 4 Firefox, 4 WebKit). The configured axe scans found no violations on the selected pages. Prisma generation and validation, ESLint, TypeScript and production builds passed. Remaining work includes physical devices, screen readers, the pg deprecation and Phase 7 release rehearsal.

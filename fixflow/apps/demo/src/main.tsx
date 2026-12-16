@@ -94,7 +94,7 @@ function catalog() {
   const items = products.filter(
     (p) => filter === "All" || p.category === filter,
   );
-  return `<section class="hero"><div><small>THE DESK COLLECTION</small><h1>Make space<br/>for focus.</h1><p>Considered essentials for work and play.</p>${route("/products/studio", "Shop headphones " + icon("arrow"), "primary", "View product")}</div>
+  return `<section class="hero"><div><small>THE DESK COLLECTION</small><h1>Make space <br/>for focus.</h1><p>Considered essentials for work and play.</p>${route("/products/studio", "Shop headphones " + icon("arrow"), "primary", "View product")}</div>
 <div class="heroArt"><div class="orbit"></div>${art(products[0]).replaceAll("studio-", "hero-")}</div></section>
 <div class="shelf"><h2>Shop essentials</h2><nav aria-label="Categories">${["All", "Audio", "Desk", "Everyday"].map((c) => `<button data-filter="${c}" aria-pressed="${filter === c}">${c}</button>`).join("")}</nav></div>
 <section class="products">${items.map((p) => `<article><a data-nav="/products/${p.id}" data-fixflow-action="View product" href="${href("/products/" + p.id)}"><div class="photo" style="background:${p.bg}">${art(p)}</div><h3>${p.name}</h3></a><div class="row"><div><p>${p.color}</p><b>${money(p.price)}</b></div>${add(p, true)}</div></article>`).join("")}</section>`;
@@ -129,7 +129,7 @@ ${checkout ? "Qty " + bag[p.id] : `<div class="quantity"><button aria-label="Dec
 <div class="right"><b>${money(bag[p.id] * p.price)}</b>${checkout ? "" : `<button class="remove" data-remove="${p.id}">Remove</button>`}</div></div>`,
   )
   .join("")}
-${checkout ? '<div data-fixflow-private><label>Gift note (demo only)<input placeholder="Use fictional details" maxlength="80" autocomplete="off"/></label></div>' : ""}</article>
+${checkout ? '<div data-fixflow-private><label>Gift note (demo only)<input placeholder="Use fictional details" id="gift" maxlength="80" autocomplete="off"/></label></div>' : ""}</article>
 ${checkout ? `<article class="panel"><h2>Delivery & payment</h2><p>Demo address · Studio 12, Bengaluru</p><label class="ship"><input type="radio" name="delivery" value="free" ${!express ? "checked" : ""}/>Standard · 3–5 days <b>Free</b></label><label class="ship"><input type="radio" name="delivery" value="express" ${express ? "checked" : ""}/>Express · Tomorrow <b>₹149</b></label><p>Simulated payment · No card details needed.</p></article>` : ""}</div>
 <aside class="panel"><h2>Order summary</h2><div class="row">Subtotal <b>${money(subtotal)}</b></div>
 <div class="row">Delivery <b>${shipping ? money(shipping) : "Free"}</b></div>
@@ -170,10 +170,31 @@ async function simulate(path: string) {
 }
 let note = "";
 root.addEventListener("input", (e) => {
-  if (e.target instanceof HTMLInputElement && e.target.maxLength === 80)
+  if (e.target instanceof HTMLInputElement && e.target.id === "gift")
     note = e.target.value;
 });
-function render() {
+function render(navigated = false) {
+  const active = document.activeElement;
+  const focus =
+    active instanceof HTMLElement && root.contains(active) ? active : null;
+  const action = focus
+    ?.getAttributeNames()
+    .find((k) =>
+      ["data-add", "data-filter", "data-plus", "data-minus"].includes(k),
+    );
+  const selector =
+    action && focus
+      ? "[" + action + '="' + CSS.escape(focus.getAttribute(action)!) + '"]'
+      : focus?.matches("select")
+        ? "select"
+        : focus?.matches("input[type=radio]")
+          ? "input:checked"
+          : focus?.id === "apply"
+            ? "#clear"
+            : focus?.id === "clear"
+              ? "#code"
+              : "";
+
   const count = summary(bag, discount, express).count;
   root.innerHTML = `<header><div class="wrap row">${route("/", "<b>D</b>DemoMart", "logo")}<nav>${route("/", "Shop")}<a id="workspace" target="_blank" rel="noreferrer">FixFlow ↗</a>${route("/cart", icon("bag") + " Cart <span>" + count + "</span>", "cart", "Open cart")}</nav></div></header>
 <div class="tools" data-fixflow-private><div class="wrap row"><div class="controls"><strong>Simulation</strong>
@@ -190,7 +211,7 @@ function render() {
   document.querySelector<HTMLAnchorElement>("#workspace")!.href =
     web + "/workspace";
   document.querySelector("#status")!.textContent = widget;
-  const gift = root.querySelector<HTMLInputElement>('input[maxlength="80"]');
+  const gift = root.querySelector<HTMLInputElement>("#gift");
   if (gift) gift.value = note;
   feedback(notice, error);
   const image = document.querySelector("#product-image");
@@ -199,16 +220,29 @@ function render() {
     void simulate("images");
   }
   persist();
+  const heading = root.querySelector("h1");
+  document.title = (heading?.textContent?.trim() || "Shop") + " · DemoMart";
+  if (navigated || focus) {
+    const next =
+      !navigated && selector
+        ? root.querySelector<HTMLElement>(selector + ":not(:disabled)")
+        : null;
+    if (next) next.focus({ preventScroll: true });
+    else if (heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  }
 }
 function navigate(path: string) {
   feedback("");
   history.pushState(null, "", href(path));
-  render();
+  render(true);
   window.scrollTo(0, 0);
 }
 window.addEventListener("popstate", () => {
   feedback("");
-  render();
+  render(true);
 });
 root.addEventListener("change", (e) => {
   const target = e.target as HTMLInputElement;

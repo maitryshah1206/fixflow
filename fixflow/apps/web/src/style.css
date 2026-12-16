@@ -17,6 +17,71 @@
   background: var(--card);
   letter-spacing: -0.018em;
 }
+
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 20;
+  background: var(--card);
+  padding: 12px;
+  transform: translateY(-180%);
+}
+.skip:focus {
+  transform: none;
+}
+
+.dark [role="alert"] {
+  color: #fda4af;
+}
+aside,
+.overflow-x-auto {
+  overscroll-behavior: contain;
+}
+.overflow-x-auto:focus-visible {
+  outline-offset: -3px;
+}
+.shell .legend {
+  overflow-wrap: anywhere;
+}
+.distribution .grow {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea,
+  .top form input {
+    font-size: 16px;
+  }
+  .shell .icon,
+  .landing .icon,
+  .top form button {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .top form {
+    padding: 0;
+  }
+  .content .row.spread {
+    flex-wrap: wrap;
+  }
+  .content select {
+    max-width: 100%;
+  }
+  .content .stats strong {
+    font-size: clamp(19px, 5.5vw, 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
 .dark {
   color-scheme: dark;
   --ink: #f1f5ff;
@@ -46,7 +111,7 @@ button:hover {
   color: var(--brand);
 }
 :focus-visible {
-  outline: 3px solid #918bff;
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
 .row,

@@ -15,3 +15,7 @@ Read README.md, docs/PROGRESS.md and the latest docs/CODEX_JOURNAL.md entry firs
 ## Phase 5
 
 Keep DemoMart state tab-scoped and use synthetic data. See docs/DEMOMART.md. Preserve the public origin allowlist, owner check, reviewed revision and project/source constraints on cleanup. Only run reset tests against disposable PostgreSQL. Do not backfill source from ticket titles or paths.
+
+## Phase 6
+
+Read docs/ACCESSIBILITY.md before changing navigation. Keep the shared drawer and synchronized theme controls. Run npx.cmd playwright install firefox webkit on Windows with Edge installed. Keep both CI files aligned. Run the Windows PostgreSQL script directly. Do not pipe pg_ctl through a persistent output capture process.

@@ -483,3 +483,42 @@ aside .total {
     padding: 10px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .photo .art {
+    transition: none;
+  }
+  a:hover .art {
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  input,
+  select {
+    font-size: 16px;
+  }
+  .quantity button,
+  #reset {
+    min-height: 40px;
+  }
+  .tools .wrap {
+    flex-wrap: wrap;
+  }
+  .heroArt .art {
+    max-width: 100%;
+  }
+  .shelf nav {
+    flex-wrap: wrap;
+  }
+  .item {
+    flex-wrap: wrap;
+  }
+  .grow {
+    min-width: 95px;
+  }
+  .panel {
+    min-width: 0;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

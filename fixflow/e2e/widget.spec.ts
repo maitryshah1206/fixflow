@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 test.skip(
@@ -38,24 +39,36 @@ test("DemoMart reviews a frozen sanitized snapshot and sends it once to the corr
   await host.keyboard.press("Escape");
   await expect(host.getByRole("dialog")).not.toBeVisible();
   await host.getByLabel("Gift note").fill("synthetic-private-note");
-  await host.evaluate(() => {
-    history.replaceState(
-      null,
-      "",
-      "/checkout?debug=synthetic-private-param" + location.hash,
-    );
-    window.dispatchEvent(
-      new ErrorEvent("error", {
-        message: "TypeError: Cannot read properties of synthetic-private-error",
-      }),
-    );
-  });
+  await launch.click();
+  // Trigger an error in the same task as dismissal, before native close fires.
+  await host
+    .getByRole("button", { name: "Close report" })
+    .evaluate((button) => {
+      (button as HTMLButtonElement).click();
+      history.replaceState(
+        null,
+        "",
+        "/checkout?debug=synthetic-private-param" + location.hash,
+      );
+      window.dispatchEvent(
+        new ErrorEvent("error", {
+          message:
+            "TypeError: Cannot read properties of synthetic-private-error",
+        }),
+      );
+    });
   await host.getByRole("button", { name: "Place order", exact: true }).click();
   await expect(host.getByText(/Checkout failed/)).toBeVisible();
   await launch.click();
   const form = host.getByRole("dialog");
   await expect(form.getByText("POST /api/checkout · 503")).toBeVisible();
   await expect(form.getByText("TypeError: property unavailable")).toBeVisible();
+  const scan = await new AxeBuilder({ page: host })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect
+    .soft(scan.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]))
+    .toEqual([]);
   await form.getByLabel("What went wrong?").fill("Checkout failed for me");
   const submit = form.getByRole("button", { name: "Send report" });
   await expect(submit).toBeDisabled();

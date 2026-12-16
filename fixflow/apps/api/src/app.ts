@@ -35,6 +35,14 @@ const failures: ErrorRequestHandler = (err, _req, res, next) => {
 };
 export const app = express()
   .disable("x-powered-by")
+  .use((_req, res, next) => {
+    res.set({
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "Cache-Control": "no-store",
+    });
+    next();
+  })
   .use(publicRoutes)
   .use(express.json({ limit: "32kb" }))
   .use(routes)

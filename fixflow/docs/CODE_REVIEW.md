@@ -45,3 +45,11 @@ Build output contains non-blocking Rollup warnings about annotations in Zod depe
 ## Phase 5 review
 
 The widget submission schema rejects client-provided source markers. Origin classification does not authorize deletion. Only an authenticated owner can delete the reviewed project subset. The revision hashes ticket IDs, numbers, titles and update times. It is not a backup or a lock on individual comments. A dedicated disposable demo project is recommended. Avoid mixing customer traffic with test traffic.
+
+## Phase 6 review
+
+- The same navigation hook handles focus, Escape, desktop resize and scroll restoration in both workspaces. Browsers differ in whether they focus clicked buttons and include links in their default Tab sequence. The report trigger receives focus before opening the dialog. The mobile drawer follows its visible controls explicitly.
+- Theme controls previously had independent state. They now read a shared document state and update together. Denied theme storage no longer blocks application startup.
+- Widget Fetch and XHR capture excludes other origins and embedded URL credentials. This deliberately omits APIs on separate subdomains. Actions from marked private regions are excluded along the composed event path. URL masking and schema checks still apply. The API defaults to no-store, nosniff and no-referrer headers.
+- The diagnostic vocabulary limits technical context. A prose filter cannot detect all personal information. Keep the consent preview, use synthetic examples and avoid adding raw text, credentials or request bodies to diagnostics.
+- The existing PostgreSQL driver concurrency deprecation needs a separate adapter compatibility review. No production permissions, rate limits or migration history were changed.

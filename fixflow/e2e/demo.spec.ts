@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
-test("report, discuss, resolve and search", async ({ page }) => {
+test("report, discuss, resolve and search", async ({ page }, info) => {
   await page.goto("/");
-  await page.screenshot({ path: "test-results/home.png" });
+  await page.screenshot({ path: info.outputPath("home.png") });
   await page.getByText("Try live demo").click();
   await expect(page.getByText("Total bugs")).toBeVisible();
-  await page.screenshot({ path: "test-results/dashboard.png" });
+  await page.screenshot({ path: info.outputPath("dashboard.png") });
   await page.getByText("Report bug", { exact: true }).click();
   await page
     .getByLabel("Description", { exact: true })
@@ -27,15 +27,24 @@ test("report, discuss, resolve and search", async ({ page }) => {
   await page.getByLabel("Date range").selectOption("7");
   await expect(page.getByText("Browsers", { exact: true })).toBeVisible();
 });
-test("mobile navigation and theme", async ({ page }) => {
+test("mobile navigation and theme", async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.screenshot({ path: "test-results/mobile.png" });
+  await page.screenshot({ path: info.outputPath("mobile.png") });
   await page.getByLabel("Navigation", { exact: true }).click();
   await page.getByRole("link", { name: "Live demo", exact: true }).click();
   await page.getByLabel("Open navigation").click();
   await page.getByText("Settings", { exact: true }).click();
   await page.getByLabel("Toggle theme").last().click();
   await expect(page.locator("html")).toHaveClass("dark");
+  await expect(page.getByLabel("Toggle theme").first()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByLabel("Toggle theme").first().click();
+  await expect(page.getByLabel("Toggle theme").last()).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
   await expect(page.getByText("Reset demo data")).toBeVisible();
 });

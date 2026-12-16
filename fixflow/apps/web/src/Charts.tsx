@@ -212,12 +212,37 @@ export function Charts({
                   type="monotone"
                   dataKey={k}
                   dot={full ? { r: 2 } : false}
+                  strokeDasharray={i ? "6 4" : undefined}
                   stroke={colors[i]}
                   strokeWidth={3}
                 />
               ))}
             </LineChart>
           </ResponsiveContainer>
+          <details className="mt-2">
+            <summary className="textlink cursor-pointer">Daily counts</summary>
+            <table
+              aria-label="Daily issue trends"
+              style={{ minWidth: 0, width: "100%" }}
+            >
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Reported</th>
+                  <th>Resolved</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((d) => (
+                  <tr key={d.date}>
+                    <th scope="row">{d.date}</th>
+                    <td>{d.Reported}</td>
+                    <td>{d.Resolved}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
         </article>
         {full && !selected.length ? (
           <article>No reports created in this range.</article>

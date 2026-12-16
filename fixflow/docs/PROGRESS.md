@@ -44,14 +44,20 @@
 - [x] Source and date filters, resolution timing, failed request drill-down and browser verification
 - [x] Isolated PostgreSQL tests and mobile purchase walkthrough
 
+## Completed for Phase 6
+
+- [x] Keyboard drawer, dialog focus, skip links, form errors and synchronized theme state
+- [x] Small-screen reflow checks, reduced motion, daily trend tables and DemoMart focus
+- [x] Widget privacy review, immediate dismissal cleanup and API headers
+- [x] 33 Vitest and 17 browser tests across Edge, Firefox and WebKit. See [coverage](ACCESSIBILITY.md).
+
 ## In progress
 
 - [ ] Live provider verification is pending explicit authorization for a paid request. Offline provider doubles passed.
-- [ ] Browser coverage includes desktop and mobile Edge. Complete the accessibility and cross-browser review.
+- [ ] Manual assistive technology, physical device and forced-color review remain open.
 
 ## Pending
 
-- [ ] Phase 6 · Full regression, privacy, accessibility and responsive review
 - [ ] Phase 7 · Run hosted CI, obtain authorization for staging, verify deployment and rehearse submission
 
 See [roadmap](ROADMAP.md) for the day-by-day plan.

@@ -1,3 +1,4 @@
+import { useDrawer } from "./useDrawer";
 import { useState, useRef } from "react";
 import { NavLink, Link, useNavigate, useParams } from "react-router-dom";
 import {
@@ -38,7 +39,7 @@ export default function Workspace() {
   const { rows, save, failed } = useIssues(),
     navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false),
-    [mobile, setMobile] = useState(false),
+    { mobile, setMobile, drawer, trigger } = useDrawer(),
     [query, setQuery] = useState(""),
     [selected, setSelected] = useState(projects[0]),
     [error, setError] = useState("");
@@ -90,18 +91,29 @@ export default function Workspace() {
         "shell " + (collapsed ? "compact " : "") + (mobile ? "opened" : "")
       }
     >
+      <a className="skip" href="#content" hidden={mobile}>
+        Skip to content
+      </a>
       {mobile && (
         <button
           className="scrim"
+          tabIndex={-1}
           aria-label="Dismiss menu"
           onClick={() => setMobile(false)}
         />
       )}
-      <aside>
+      <aside
+        ref={drawer}
+        id="sidebar"
+        role={mobile ? "dialog" : undefined}
+        aria-modal={mobile || undefined}
+        aria-label="Workspace navigation"
+      >
         <div className="row spread">
           <Brand />
           <button
-            aria-label="Collapse sidebar"
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className="icon desktop"
             onClick={() => setCollapsed(!collapsed)}
           >
@@ -149,9 +161,12 @@ export default function Workspace() {
           <span>Exit demo</span>
         </Link>
       </aside>
-      <div className="min-w-0">
+      <div className="min-w-0" inert={mobile}>
         <div className="top row">
           <button
+            ref={trigger}
+            aria-expanded={mobile}
+            aria-controls="sidebar"
             aria-label="Open navigation"
             className="mobile icon"
             onClick={() => setMobile(true)}
@@ -188,14 +203,14 @@ export default function Workspace() {
           </form>
           <Theme />
           <Link
-            aria-label="Profile settings"
+            aria-label="AC · Profile settings"
             className="avatar"
             to="/app/settings"
           >
             AC
           </Link>
         </div>
-        <main className="content">
+        <main id="content" tabIndex={-1} className="content">
           <div className="demo">Local demo · Sample data · Mock AI</div>
           {b ? (
             <Detail key={b.id} b={b} rows={list} update={update} />
@@ -204,7 +219,8 @@ export default function Workspace() {
               <div className="row spread mb-6">
                 <h2>{pages[page] ?? "Page not found"}</h2>
                 <Button
-                  onClick={() => {
+                  onClick={(event) => {
+                    event.currentTarget.focus();
                     setError("");
                     modal.current?.showModal();
                   }}

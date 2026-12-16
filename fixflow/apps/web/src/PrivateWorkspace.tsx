@@ -1,3 +1,4 @@
+import { useDrawer } from "./useDrawer";
 import { DemoReset } from "./DemoReset";
 import { useState, useRef, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -58,7 +59,7 @@ const defaults = { retry: false, gcTime: 0, refetchInterval: 60000 };
 export default function PrivateWorkspace() {
   const client = useQueryClient(),
     navigate = useNavigate();
-  const [mobile, setMobile] = useState(false),
+  const { mobile, setMobile, drawer, trigger } = useDrawer(),
     [collapsed, setCollapsed] = useState(false),
     [search, setSearch] = useState(""),
     [message, setMessage] = useState(""),
@@ -213,18 +214,29 @@ export default function PrivateWorkspace() {
         (mobile ? "opened" : "")
       }
     >
+      <a className="skip" href="#content" hidden={mobile}>
+        Skip to content
+      </a>
       {mobile && (
         <button
           className="scrim"
+          tabIndex={-1}
           aria-label="Dismiss menu"
           onClick={() => setMobile(false)}
         />
       )}
-      <aside>
+      <aside
+        ref={drawer}
+        id="sidebar"
+        role={mobile ? "dialog" : undefined}
+        aria-modal={mobile || undefined}
+        aria-label="Workspace navigation"
+      >
         <div className="row spread">
           <Brand />
           <button
-            aria-label="Collapse sidebar"
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className="desktop icon"
             onClick={() => setCollapsed(!collapsed)}
           >
@@ -261,10 +273,13 @@ export default function PrivateWorkspace() {
         </nav>
         {logout}
       </aside>
-      <div className="min-w-0">
+      <div className="min-w-0" inert={mobile}>
         <div className="top row">
           <button
             className="mobile icon"
+            ref={trigger}
+            aria-expanded={mobile}
+            aria-controls="sidebar"
             aria-label="Open navigation"
             onClick={() => setMobile(true)}
           >
@@ -305,13 +320,21 @@ export default function PrivateWorkspace() {
           <Theme />
           <Link
             className="avatar"
-            aria-label="Profile settings"
+            aria-label={
+              user.name.slice(0, 2).toUpperCase() + " · Profile settings"
+            }
             to={base + "/settings"}
           >
             {user.name.slice(0, 2).toUpperCase()}
           </Link>
         </div>
-        <main className="content" key={project.id} aria-busy={busy}>
+        <main
+          id="content"
+          tabIndex={-1}
+          className="content"
+          key={project.id}
+          aria-busy={busy}
+        >
           <div className="row private-label">
             <LockKeyhole />
             {project.name} · {owner ? "Owner" : "Member"} {busy && "· Saving…"}

@@ -59,7 +59,7 @@ function Auth({ signup = false }) {
           </Link>
         )}
         <form
-          autoComplete="off"
+          autoComplete="on"
           noValidate
           onSubmit={handleSubmit(async (data) => {
             try {
@@ -84,30 +84,43 @@ function Auth({ signup = false }) {
               <input
                 placeholder="Alex Chen"
                 autoComplete="name"
+                aria-invalid={!!errors.name}
+                aria-describedby="name-error"
                 {...register("name")}
               />
-              <span role="alert">{errors.name?.message}</span>
+              <span role="alert" id="name-error">
+                {errors.name?.message}
+              </span>
             </label>
           )}
           <label>
             Email
             <input
               type="email"
+              autoComplete="username"
               placeholder="alex@example.test"
+              aria-invalid={!!errors.email}
+              aria-describedby="email-error"
               {...register("email")}
             />
           </label>
-          <span role="alert">{errors.email?.message}</span>
+          <span role="alert" id="email-error">
+            {errors.email?.message}
+          </span>
           <label>
             Password
             <input
               type="password"
               autoComplete={signup ? "new-password" : "current-password"}
               placeholder="8+ characters"
+              aria-invalid={!!errors.password}
+              aria-describedby="password-error"
               {...register("password")}
             />
           </label>
-          <span role="alert">{errors.password?.message}</span>
+          <span role="alert" id="password-error">
+            {errors.password?.message}
+          </span>
           <span role="alert">{errors.root?.message}</span>
           <Button disabled={isSubmitting}>
             {isSubmitting ? "Please wait…" : signup ? "Register" : "Log in"}
@@ -128,15 +141,30 @@ function Auth({ signup = false }) {
 function Scroll() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    const page = pathname.split("/")[1];
+    document.title =
+      (
+        {
+          app: "Sample workspace",
+          workspace: "Workspace",
+          register: "Register",
+          login: "Log in",
+        } as Record<string, string>
+      )[page]?.concat(" · FixFlow") ??
+      "FixFlow · Stop chasing bugs. Start fixing them.";
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
 }
-document.documentElement.classList.toggle(
-  "dark",
-  localStorage.getItem("theme") === "dark",
-);
+try {
+  document.documentElement.classList.toggle(
+    "dark",
+    localStorage.getItem("theme") === "dark",
+  );
+} catch {
+  /* Use light theme when storage is disabled. */
+}
 const client = new QueryClient();
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={client}>

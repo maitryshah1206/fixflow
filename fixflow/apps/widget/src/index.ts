@@ -112,19 +112,24 @@ function mount(endpoint: URL) {
       launch.textContent = "Reporting unavailable";
     }
   };
-  dialog.oncancel = (e) => {
-    if (busy) e.preventDefault();
-  };
-  dialog.onclose = () => {
+  // Native close events are queued. Reset now so a later event cannot clear
+  // diagnostics collected after dismissal or a newly opened draft.
+  function dismiss() {
+    if (busy) return;
     data.reset();
     evidence = undefined;
     form.reset();
     get("dl").replaceChildren();
     preview.width = 680;
     launch.hidden = false;
+    dialog.close();
     launch.focus();
+  }
+  dialog.oncancel = (e) => {
+    e.preventDefault();
+    dismiss();
   };
-  close.onclick = get("#done").onclick = () => dialog.close();
+  close.onclick = get("#done").onclick = dismiss;
   description.oninput = changed;
   consent.onchange = sync;
   attach.onclick = () => {

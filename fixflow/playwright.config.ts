@@ -3,10 +3,24 @@ const integration = process.env.FIXFLOW_DB_TESTS === "1";
 const baseURL = integration ? "http://localhost:5191" : "http://localhost:5173";
 export default defineConfig({
   testDir: "./e2e",
-  use: {
-    baseURL,
-    channel: process.platform === "win32" ? "msedge" : undefined,
-  },
+  use: { baseURL },
+  workers: 2,
+  timeout: 60000,
+  expect: { timeout: 12000 },
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        browserName: "chromium",
+        channel: process.platform === "win32" ? "msedge" : undefined,
+      },
+    },
+    ...(["firefox", "webkit"] as const).map((browserName) => ({
+      name: browserName,
+      use: { browserName },
+      testMatch: /(demo|accessibility)\.spec\.ts$/,
+    })),
+  ],
   webServer: integration
     ? [
         {
