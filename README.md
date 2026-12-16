@@ -12,7 +12,7 @@ A shopper reports “Checkout failed.” FixFlow captures the failed route and H
 
 [Download the 1080p video](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4) · [English captions](fixflow/docs/submission/FixFlow-Demo.srt) · [Recording script](fixflow/docs/submission/demo-script.md)
 
-The video uses the live sites, synthetic reports and AI narration. English captions are visible throughout. The separate SRT is optional. GitHub files require repository access.
+The video uses the live sites, synthetic reports and AI narration. English captions are visible throughout. The separate SRT is optional. Download the MP4 if GitHub does not show an inline player.
 
 | Time | What to watch                                               |
 | ---- | ----------------------------------------------------------- |

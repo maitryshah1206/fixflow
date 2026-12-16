@@ -140,8 +140,8 @@ html += page(
 <aside><b>Try the deployed project</b><br><a href="https://fixflow-ms1206.vercel.app">https://fixflow-ms1206.vercel.app</a><br>Register with synthetic details, create a project, open Integration, allow DemoMart and choose Browse catalog. Apply FLOW10, place an order and wait for the simulated 503 before reporting it. Return to Issues to triage the report.</aside>
 <h2>How to audit this pack</h2>
 <p>Page 2 maps the eight stages to code and documentation. Page 3 explains the architecture. Pages 4–6 show actual rehearsal screenshots. Page 7 summarizes telemetry. Page 8 links to the demo video and captions. The appendix covers the conversation through the final packaging request.</p>
-<p><a href="${repo}">Private GitHub repository</a> · <a href="${repo}/actions/runs/49741192800">Passing workflow for f1f1a06</a> · <a href="${repo}/blob/main/fixflow/docs/CODEX_JOURNAL.md">Journal</a></p>
-<small>GitHub access requires permission. The live application is public. Render may need time to wake. The accompanying ZIP includes the response and tool ledgers. Prepared for review, with no claim of submission.</small>`,
+<p><a href="${repo}">GitHub repository</a> · <a href="${repo}/actions/runs/49741192800">Passing workflow for f1f1a06</a> · <a href="${repo}/blob/main/fixflow/docs/CODEX_JOURNAL.md">Journal</a></p>
+<small>The live application is public. Render may need time to wake. The accompanying ZIP includes the response and tool ledgers. Prepared for review, with no claim of submission.</small>`,
 );
 html += page(
   "01 &nbsp; DELIVERY RECORD",
@@ -194,7 +194,7 @@ html += page(
   "From checkout failure to resolution",
   `<img src="demo-preview.jpg" alt="DemoMart's report preview at 59 seconds">
   <p><a href="${repo}/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4">Download the video</a> · <a href="${repo}/blob/main/fixflow/docs/submission/FixFlow-Demo.srt">English captions</a> · <a href="${repo}/blob/main/fixflow/docs/submission/demo-script.md">Script</a></p>
-  <aside>03:00 · 1920 × 1080 · 25 fps · 36 captions · AI-generated narration<br>Recorded on the public FixFlow and DemoMart sites with synthetic data. GitHub downloads require repository access.</aside>
+  <aside>03:00 · 1920 × 1080 · 25 fps · 36 captions · AI-generated narration<br>Recorded on the public FixFlow and DemoMart sites with synthetic data. Download the MP4 for offline playback.</aside>
   <p><b>0:00–1:15</b> A shopper applies FLOW10, encounters a simulated 503 and reviews the report before consenting. The gift note stays out of the report.</p>
   <p><b>1:15–2:05</b> A developer links matching reports and reviews mock analysis. The video distinguishes the observed status from a possible cause.</p>
   <p><b>2:05–3:00</b> A comment and resolution persist through a reload. Analytics connects both reports to the same endpoint. The final scene shows the integration snippet.</p>

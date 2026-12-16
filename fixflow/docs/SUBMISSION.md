@@ -62,4 +62,4 @@ After the talk, review eligible reports before deleting any. Reset shop clears o
 
 ## Submission handoff
 
-Use the short description and project summary for form fields. Attach the PDF and approved synthetic screenshots if permitted. Verify the event's actual format, character limits, team details, repository access, live URL and any video requirements before submission. The repository remains private. No hackathon submission has been made.
+Use the short description and project summary for form fields. Attach the PDF and approved synthetic screenshots if permitted. Verify the event's actual format, character limits, team details, repository access, live URL and any video requirements before submission. Use the repository landing page for the video and supporting files. No hackathon submission has been made.

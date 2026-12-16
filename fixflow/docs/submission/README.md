@@ -20,4 +20,4 @@ One main FixFlow thread, 15–16 December 2026. The snapshot ends at the request
 
 From the fixflow workspace after npm ci, run `node scripts/evidence.mjs` to reconcile the included CSVs and print the PDF. Use Edge on Windows or install Playwright Chromium elsewhere. Run `npm run submission:pdf` for the short brief. Both render locally. The renderer reads only the reviewed snapshot and presentation assets.
 
-GitHub links require access to the private repository. Share the production URL for public evaluation. Review the conversation before distributing it. The project has not been submitted.
+The transcript preserves historical visibility statements. Use the current repository README for access links. Share the production URL for public evaluation. Review the conversation before distributing it. The project has not been submitted.

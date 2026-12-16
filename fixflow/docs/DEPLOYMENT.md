@@ -1,12 +1,12 @@
 # Release runbook
 
-Free-tier deployment of the FixFlow hackathon demo is approved. Paid services, paid overages, paid AI calls and hackathon submission are outside this authorization. Keep the source repository private unless public source sharing is approved. The private [GitHub repository](https://github.com/maitryshah1206/fixflow) is configured as origin. The [Neon Free project](https://console.neon.tech/app/projects/hidden-pond-62100943/branches/br-polished-darkness-bittzso9) has one database and compute in AWS Singapore. Render also runs in Singapore.
+Free-tier deployment of the FixFlow hackathon demo is approved. Paid services, paid overages, paid AI calls and hackathon submission are outside this authorization. Public source sharing is approved. Keep secrets in provider settings. The [GitHub repository](https://github.com/maitryshah1206/fixflow) is configured as origin. The Neon Free project has one database and compute in AWS Singapore. Render also runs in Singapore.
 
 ## Verified release · 16 December 2026
 
 [FixFlow](https://fixflow-ms1206.vercel.app) · [DemoMart](https://demomart-ms1206.vercel.app) · [API readiness](https://fixflow-api-ms1206.onrender.com/ready)
 
-[GitHub Actions](https://github.com/maitryshah1206/fixflow/actions/runs/49741192800) passed for f1f1a06. Both Vercel Hobby projects serve the hosted bundles. [Render Free](https://dashboard.render.com/web/srv-dch3kqmk1f9s7395n950/deploys/dep-dch3kr6k1f9s7395nb9g) applied both Prisma migrations including pg_trgm during the build. This single instance uses the direct Neon TLS connection for migrations and runtime. The pooled runtime setup below is a future option. Keep releases manual and AI_MODE=mock.
+[GitHub Actions](https://github.com/maitryshah1206/fixflow/actions/runs/49741192800) passed for f1f1a06. Both Vercel Hobby projects serve the hosted bundles. Render Free applied both Prisma migrations including pg_trgm during the build. This single instance uses the direct Neon TLS connection for migrations and runtime. The pooled runtime setup below is a future option. Keep releases manual and AI_MODE=mock.
 
 Before judging, open readiness to wake the service. Verify [/api/ready](https://fixflow-ms1206.vercel.app/api/ready) through Vercel and follow the [hosted rehearsal](TESTING.md#hosted-rehearsal). Both readiness routes, the widget script and SPA deep links returned HTTP 200. The simulated checkout intentionally returned 503.
 
@@ -54,7 +54,7 @@ If any smoke check fails, stop promotion and pause writes where necessary. Retai
 
 ## Deployment URL redirect
 
-The [Vercel project routing rule](https://vercel.com/maitry/fixflow-ms1206/cdn/routing) runs independently of the bundle. Keep the rule enabled for the web project only. If recreating the project, restore this configuration under CDN → Routing Rules.
+The Vercel project routing rule runs independently of the bundle. Keep the rule enabled for the web project only. If recreating the project, restore this configuration under CDN → Routing Rules.
 
 - Host matches `^fixflow-ms1206-[a-z0-9-]+-maitry\.vercel\.app$`
 - Request path matches `^/(?!api(?:/|$))(.*)$`
