@@ -69,3 +69,5 @@
 - [ ] Hackathon submission awaits separate approval.
 
 See [roadmap](ROADMAP.md) for the day-by-day plan.
+
+- [x] Published the FixFlow deployment host redirect and verified path preservation and API origin enforcement.

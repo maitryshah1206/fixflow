@@ -51,3 +51,15 @@ The parent .github/workflows/ci.yml is active when this nested repository is hos
 ## Stop and rollback
 
 If any smoke check fails, stop promotion and pause writes where necessary. Retain the previous two site artifacts, API commit, schema version and restore point. Restore compatible frontends and the previous API deployment. For incompatible schema changes restore to a separate Neon branch, check data consistency and reconcile intervening writes before switching connections. Never reset the production schema. Recheck readiness, login, issue permissions and reporting before reopening traffic. Keep live AI disabled until explicitly authorized.
+
+## Deployment URL redirect
+
+The [Vercel project routing rule](https://vercel.com/maitry/fixflow-ms1206/cdn/routing) runs independently of the bundle. Keep the rule enabled for the web project only. If recreating the project, restore this configuration under CDN → Routing Rules.
+
+- Host matches `^fixflow-ms1206-[a-z0-9-]+-maitry\.vercel\.app$`
+- Request path matches `^/(?!api(?:/|$))(.*)$`
+- Redirect with 302 to `https://fixflow-ms1206.vercel.app/$1`
+
+Vercel Authentication runs first on protected deployments. Share the production URL for public access. Keep the Render WEB_ORIGIN set to the exact production origin.
+
+For regression testing, open /register and /app/issues?check=redirect#example on a deployment host with Vercel access. Verify the production hostname and identical path, query and fragment. Confirm direct production navigation does not loop. POST an empty JSON object to production /api/auth/register with X-FixFlow set to 1. Expect 400 with the production Origin and 403 with the deployment Origin.

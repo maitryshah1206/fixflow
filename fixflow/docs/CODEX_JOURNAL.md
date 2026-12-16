@@ -127,3 +127,7 @@ Updated .env.example, README, AGENTS, API, architecture, database, deployment, t
 **Ship, automate, test and document.** Pushed f1f1a06 to private main. GitHub Actions run 49741192800 passed. Render applied two Neon migrations. Verified both Vercel sites, direct and proxied readiness and widget delivery. Updated README, DEPLOYMENT, TESTING, SUBMISSION and PROGRESS.
 
 The first Edge rehearsal found a text match because the retry snapshot lacked the new response. Waiting for the second 503 and checking the preview yielded a matching signature. The repeat passed through linking, mock analysis, resolution, analytics and owner reset. Removed the temporary hosted harness to keep routine CI isolated. Two synthetic accounts and projects remain, including two reports from the first run. No paid AI call or hackathon submission. Review synthetic data retention separately.
+
+## Deployment hostname correction · 16 December 2026
+
+**Ship, test and document.** Published one project-level CDN rule on Vercel so the existing deployment benefits without a rebuild. Verified the reported registration link and a nested issues link with query and fragment in a signed-in browser. Signed-out requests reached Vercel SSO first. Empty registration requests reached validation on production (400) and failed origin checks for the deployment (403). Updated DEPLOYMENT and PROGRESS. No backend or protection settings changed.
