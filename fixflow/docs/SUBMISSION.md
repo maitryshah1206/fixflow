@@ -1,5 +1,7 @@
 # FixFlow
 
+[Download the final demo video](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4) · [English captions](submission/FixFlow-Demo.srt) · [Evidence archive](https://github.com/maitryshah1206/fixflow/blob/main/fixflow/docs/FixFlow-Evidence-Pack.zip)
+
 **Project title** — FixFlow · AI-assisted bug reporting and resolution
 
 [GitHub repository](https://github.com/maitryshah1206/fixflow) · [Codex evidence pack](submission/FixFlow-Codex-Evidence.pdf) · [Architecture diagram](submission/architecture.svg) · [Timed video script](submission/demo-script.md)

@@ -23,7 +23,21 @@ const chat = read("conversation.md")
   .trim()
   .split(/^## (?=\d+ · (?:User|Codex reply|Codex update) · 20)/m)
   .slice(1);
-assert.equal(chat.length, 112);
+assert.equal(chat.length, 126);
+const cues = read("FixFlow-Demo.srt").trim().split("\n\n");
+assert.equal(cues.length, 36);
+let lastEnd = 0;
+for (const [i, cue] of cues.entries()) {
+  const [number, range, ...body] = cue.split("\n");
+  assert.equal(Number(number), i + 1);
+  const [start, end] = range
+    .split(" --> ")
+    .map((time) => Date.parse("1970-01-01T" + time.replace(",", ".") + "Z"));
+  assert(
+    start >= lastEnd && end > start && end <= 180000 && body.join("").trim(),
+  );
+  lastEnd = end;
+}
 for (const [n, , , end, , model, effort, count, calls, ...tokens] of turns) {
   const rows = records.filter((r) => r[0] === n);
   assert.equal(rows.length, +count);
@@ -78,7 +92,7 @@ const stages = [
   ],
   [
     "Document",
-    "Turns 1–13 · Engineering record",
+    "Turns 1–15 · Engineering record",
     "Recorded API contracts, tradeoffs, failures, recovery steps and outstanding checks in the project journal.",
     "b552bf3",
     "CODEX_JOURNAL.md",
@@ -125,7 +139,7 @@ html += page(
 <p>Developers can link similar issues, review suggested investigations, discuss a fix and track resolution. Captured facts stay separate from possible causes. The public demo uses mock AI. The optional OpenAI provider was tested with doubles.</p>
 <aside><b>Try the deployed project</b><br><a href="https://fixflow-ms1206.vercel.app">https://fixflow-ms1206.vercel.app</a><br>Register with synthetic details, create a project, open Integration, allow DemoMart and choose Browse catalog. Apply FLOW10, place an order and wait for the simulated 503 before reporting it. Return to Issues to triage the report.</aside>
 <h2>How to audit this pack</h2>
-<p>Page 2 maps the eight stages to code and documentation. Page 3 explains the architecture. Pages 4–6 show actual rehearsal screenshots. Page 7 summarizes telemetry. The appendix contains the visible conversation through the request for this pack.</p>
+<p>Page 2 maps the eight stages to code and documentation. Page 3 explains the architecture. Pages 4–6 show actual rehearsal screenshots. Page 7 summarizes telemetry. Page 8 links to the demo video and captions. The appendix covers the conversation through the final packaging request.</p>
 <p><a href="${repo}">Private GitHub repository</a> · <a href="${repo}/actions/runs/49741192800">Passing workflow for f1f1a06</a> · <a href="${repo}/blob/main/fixflow/docs/CODEX_JOURNAL.md">Journal</a></p>
 <small>GitHub access requires permission. The live application is public. Render may need time to wake. The accompanying ZIP includes the response and tool ledgers. Prepared for review, with no claim of submission.</small>`,
 );
@@ -168,12 +182,23 @@ for (const [f, title, caption] of [
   );
 html += page(
   "04 &nbsp; TELEMETRY",
-  "13 completed turns",
+  "15 completed turns",
   `<p>Recorded model <b>${turns[0][5]}</b> · Effort <b>${turns[0][6]}</b> · UTC · 15–16 December 2026</p><table><tr><th>#</th><th>Task</th><th>Min</th><th>Records</th><th>Input</th><th>Output</th></tr>${turns.map((t) => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${(+t[4] / 60).toFixed(1)}</td><td>${t[7]}</td><td>${fmt(t[9])}</td><td>${fmt(t[11])}</td></tr>`).join("")}</table>
 <aside><b>${fmt(sum(records, 8))} recorded tokens across ${records.length} response records</b><br>${fmt(sum(records, 4))} input, including ${fmt(sum(records, 5))} cached · ${fmt(sum(records, 6))} output, including ${fmt(sum(records, 7))} reasoning tokens.</aside>
 <p>Input includes repeated context. Cached and reasoning counts are subsets. These totals do not measure unique text, cost or human effort. Minutes span each task start to completion, including waits.</p>
 <p>Codex capabilities included code editing, terminal execution, browser control, testing, debugging, documentation and deployment. The ${tools.length} recorded calls are wrappers, each of which can include multiple operations. See tools.csv, turns.csv and responses.csv for the event ledger.</p>
-<small>Scope: one project conversation, 13 completed requests, 13 replies, 85 progress updates and the next request. The ongoing pack-generation turn is excluded from usage. Internal sessions, raw tool I/O, system context and private reasoning are excluded. Local paths and provider dashboard URLs are masked.</small>`,
+<small>Scope: one project conversation, 15 completed requests, 15 replies, 95 progress updates and the next request. The ongoing packaging turn is excluded from usage. Internal sessions, raw tool I/O, system context and private reasoning are excluded. Local paths and provider dashboard URLs are masked.</small>`,
+);
+html += page(
+  "05 &nbsp; RECORDED DEMONSTRATION",
+  "From checkout failure to resolution",
+  `<img src="demo-preview.jpg" alt="DemoMart's report preview at 59 seconds">
+  <p><a href="${repo}/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4">Download the video</a> · <a href="${repo}/blob/main/fixflow/docs/submission/FixFlow-Demo.srt">English captions</a> · <a href="${repo}/blob/main/fixflow/docs/submission/demo-script.md">Script</a></p>
+  <aside>03:00 · 1920 × 1080 · 25 fps · 36 captions · AI-generated narration<br>Recorded on the public FixFlow and DemoMart sites with synthetic data. GitHub downloads require repository access.</aside>
+  <p><b>0:00–1:15</b> A shopper applies FLOW10, encounters a simulated 503 and reviews the report before consenting. The gift note stays out of the report.</p>
+  <p><b>1:15–2:05</b> A developer links matching reports and reviews mock analysis. The video distinguishes the observed status from a possible cause.</p>
+  <p><b>2:05–3:00</b> A comment and resolution persist through a reload. Analytics connects both reports to the same endpoint. The final scene shows the integration snippet.</p>
+  <small>Edited from multiple live takes. Network waits were shortened. The MP4 is linked separately from the evidence archive.</small>`,
 );
 html += page(
   "APPENDIX &nbsp; / &nbsp; VISIBLE CONVERSATION",

@@ -6,6 +6,23 @@ A shopper reports “Checkout failed.” FixFlow captures the failed route and H
 
 [Open FixFlow](https://fixflow-ms1206.vercel.app) · [Two-page brief](fixflow/docs/submission/FixFlow.pdf) · [Codex evidence PDF](fixflow/docs/submission/FixFlow-Codex-Evidence.pdf) · [Setup and development](fixflow/README.md)
 
+## Three-minute demo
+
+[![Watch the FixFlow demo showing the checkout report preview](fixflow/docs/submission/demo-preview.jpg)](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4)
+
+[Download the 1080p video](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4) · [English captions](fixflow/docs/submission/FixFlow-Demo.srt) · [Recording script](fixflow/docs/submission/demo-script.md)
+
+The video uses the live sites, synthetic reports and AI narration. English captions are visible throughout. The separate SRT is optional. GitHub files require repository access.
+
+| Time | What to watch                                               |
+| ---- | ----------------------------------------------------------- |
+| 0:00 | Shop in DemoMart and trigger the simulated checkout failure |
+| 0:45 | Review the masked layout and consent before sending         |
+| 1:15 | Compare two reports and link matching failures              |
+| 1:40 | Separate captured evidence from mock AI suggestions         |
+| 2:05 | Resolve a ticket, reload and inspect analytics              |
+| 2:35 | See the integration snippet and public site address         |
+
 ## Run the judge demo
 
 1. Register with synthetic details and create a project. Go to Integration, allow DemoMart and choose Browse catalog. Launching from Integration connects the shop to your project.
@@ -18,7 +35,7 @@ The hosted demo uses labeled mock analysis. Render may take time to wake. Use sy
 
 ## Submission materials
 
-[Download the Codex evidence ZIP](fixflow/docs/FixFlow-Evidence-Pack.zip) for the PDF, journal, screenshots, diagram, script and CSV ledgers.
+[Download the Codex evidence ZIP](fixflow/docs/FixFlow-Evidence-Pack.zip) for the PDF, journal, screenshots, diagram, captions, video link, script and CSV ledgers. The MP4 is a separate download.
 
 - [Project description and judge Q&A](fixflow/docs/SUBMISSION.md) · [Three-minute narration and shot list](fixflow/docs/submission/demo-script.md)
 - [Widget](fixflow/docs/submission/widget.png) · [Resolved ticket](fixflow/docs/submission/triaged.png) · [Analytics](fixflow/docs/submission/analysis-store.png)

@@ -1,0 +1,143 @@
+1
+00:00:00,000 --> 00:00:04,360
+Imagine a shopper tells you, “Checkout failed.”
+
+2
+00:00:04,400 --> 00:00:09,360
+Which page? Which request? Can you reproduce it?
+
+3
+00:00:09,400 --> 00:00:14,660
+Usually, a developer has to ask those questions one at a time.
+
+4
+00:00:14,700 --> 00:00:19,960
+FixFlow lets the shopper send useful evidence with the first report.
+
+5
+00:00:20,000 --> 00:00:25,260
+This is DemoMart, our test store. Let’s add these headphones.
+
+6
+00:00:25,300 --> 00:00:29,560
+In the cart, I’ll apply the code FLOW10.
+
+7
+00:00:29,600 --> 00:00:33,160
+That worked. We saved ten percent.
+
+8
+00:00:33,200 --> 00:00:38,960
+At checkout, I’ll add a private gift note and place the order.
+
+9
+00:00:39,000 --> 00:00:44,960
+The store simulates a service failure. What can I tell the team?
+
+10
+00:00:45,000 --> 00:00:50,460
+I can report the bug right here, without opening developer tools.
+
+11
+00:00:50,500 --> 00:00:54,260
+I’ll type, “Checkout failed for me.”
+
+12
+00:00:54,300 --> 00:00:58,660
+The preview shows a POST to the checkout endpoint.
+
+13
+00:00:58,700 --> 00:01:04,459
+The server returned a 503. The gift note is missing by design.
+
+14
+00:01:04,500 --> 00:01:09,160
+This optional screenshot uses shapes to show the layout.
+
+15
+00:01:09,200 --> 00:01:14,960
+I can remove it. Sending stays disabled until I consent.
+
+16
+00:01:15,000 --> 00:01:19,960
+Now I’ll try again. The order fails a second time.
+
+17
+00:01:20,000 --> 00:01:24,960
+I’ll describe it differently and send another report.
+
+18
+00:01:25,000 --> 00:01:29,960
+Back in FixFlow, both reports are in the project inbox.
+
+19
+00:01:30,000 --> 00:01:34,960
+Here’s the first ticket. Same request, same error signature.
+
+20
+00:01:35,000 --> 00:01:39,960
+I can link the reports and keep both descriptions.
+
+21
+00:01:40,000 --> 00:01:45,460
+Let’s analyze the issue. This demo uses labeled mock analysis.
+
+22
+00:01:45,500 --> 00:01:50,960
+The 503 is evidence. A timeout is only a hypothesis.
+
+23
+00:01:51,000 --> 00:01:56,960
+The optional OpenAI integration validates structured suggestions on the server.
+
+24
+00:01:57,000 --> 00:02:00,759
+I’d check service logs and test a retry.
+
+25
+00:02:00,800 --> 00:02:04,960
+If analysis fails, the original report is already saved.
+
+26
+00:02:05,000 --> 00:02:10,960
+I’ll leave a comment documenting what I reproduced in DemoMart.
+
+27
+00:02:11,000 --> 00:02:14,960
+Then I’ll mark this example resolved.
+
+28
+00:02:15,000 --> 00:02:19,960
+Even after a reload, the saved status is still there.
+
+29
+00:02:20,000 --> 00:02:24,960
+In Analytics, I’ll filter the reports by DemoMart.
+
+30
+00:02:25,000 --> 00:02:29,960
+Here’s the same checkout endpoint behind both failures.
+
+31
+00:02:30,000 --> 00:02:35,460
+I can drill back into the tickets to see which one still needs attention.
+
+32
+00:02:35,500 --> 00:02:40,960
+Installation takes one script tag and an allowed website origin.
+
+33
+00:02:41,000 --> 00:02:46,460
+The public key routes reports. Only signed-in members can read them.
+
+34
+00:02:46,500 --> 00:02:52,960
+Codex helped us build and test this workflow across all eight lifecycle stages.
+
+35
+00:02:53,000 --> 00:02:55,960
+Try FixFlow at the address on screen.
+
+36
+00:02:56,000 --> 00:02:59,960
+Stop chasing bugs. Start fixing them.

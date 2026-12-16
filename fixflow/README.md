@@ -1,5 +1,7 @@
 # FixFlow
 
+[Three-minute demo video](https://github.com/maitryshah1206/fixflow/raw/refs/heads/main/fixflow/docs/submission/FixFlow-Demo.mp4) · [English captions](docs/submission/FixFlow-Demo.srt) · [Evidence pack](docs/FixFlow-Evidence-Pack.zip)
+
 [FixFlow](https://fixflow-ms1206.vercel.app) · [DemoMart](https://demomart-ms1206.vercel.app) · [API readiness](https://fixflow-api-ms1206.onrender.com/ready)
 
 For real tickets, register with synthetic details, create a project and open Integration. Allow DemoMart and choose Browse catalog. The sample workspace runs locally. The hosted API uses mock AI and may take a minute to wake up.
