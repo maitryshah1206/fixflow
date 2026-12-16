@@ -1,6 +1,14 @@
 # Release runbook
 
-Local rehearsal completed. All remote actions below require approval. No hosted project, database, repository or release was created by this work. Keep one reviewed commit for all components.
+Free-tier deployment of the FixFlow hackathon demo is approved. Paid services, paid overages, paid AI calls and hackathon submission are outside this authorization. Keep the source repository private unless public source sharing is approved. The deployment attempt reached sign-in on GitHub, Vercel, Render and Neon. No Git remote was configured. Hosted CI, provisioning and live verification remain pending.
+
+## Free-only deployment checks
+
+- Check the account and included usage before pushing. Use a standard Linux runner within the available [GitHub Actions allowance](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Avoid duplicate runs and paid capacity.
+- Use a personal Vercel Hobby workspace only for an eligible [noncommercial project](https://vercel.com/legal/terms). Keep both sites on included domains.
+- Use a [Render Free web service](https://render.com/docs/free) with no paid disk or add-ons. Allow time for a cold start before judging. Check available usage and overage controls.
+- Use a [Neon Free project](https://neon.com/pricing) with synthetic data. Check included restore options and quotas before migrations. Keep AI_MODE=mock.
+- Stop if any step requires a paid plan, billable usage or a payment commitment. Record the Actions run, revision, public URLs and live test results only after verifying them. Keep one reviewed commit for all components.
 
 ## Topology
 
@@ -10,7 +18,7 @@ Two independent Vercel static projects serve FixFlow and DemoMart. The web site 
 
 From fixflow use Node 24, npm ci, npm run db:generate and the [verification guide](TESTING.md). On Windows run the disposable PostgreSQL script directly. It builds the API, widget and both sites, runs the compiled server with production cookie settings and uses a loopback proxy for the generated rewrites. It never deploys. npm run release:local only builds these assets. The directories under release are generated and can be overwritten.
 
-## After approval
+## Deployment sequence
 
 1. Reserve distinct stable HTTPS origins for app, shop and API. Use exact origins without paths, credentials or trailing slashes. Keep deployments manual. Review visibility, quotas and billing before enabling any service. Use only synthetic staging data.
 2. Create an isolated Neon branch with a restore point. In [Neon connection settings](https://neon.com/docs/connect/connect-from-any-app) obtain a direct URL for the migration process and a pooled URL for the API. Keep required TLS parameters. Scope both credentials to server-side secrets. Set DATABASE_URL to the direct connection in a temporary migration shell, verify the selected branch and review both SQL migrations. Run npm ci, npm run db:generate, npm run db:migrate and npx prisma migrate status. The migration role must be allowed to create pg_trgm. Verify with SELECT similarity('shop','shop') and check the migrations table. Never seed staging or production automatically. Close the migration shell.
@@ -30,7 +38,7 @@ npm.cmd run release:sites
 
 ## CI and controlled delivery
 
-The parent .github/workflows/ci.yml is active when this nested repository is hosted. Its counterpart inside fixflow supports standalone use. Pushes and pull requests run clean install, migrations, repeat seed, checks, builds and Playwright against a disposable PostgreSQL service. No deploy token is configured. After approval, a [manual workflow run](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) uses repository variables API_ORIGIN, WEB_ORIGIN and DEMOMART_ORIGIN to package a seven-day site artifact named with the commit SHA. Download and inspect it before any separate deployment. Keep Vercel Git auto-deploy disabled. Render must use the same reviewed commit. Hosted CI and provider routing still need verification.
+The parent .github/workflows/ci.yml is active when this nested repository is hosted. Its counterpart inside fixflow supports standalone use. Pushes and pull requests run clean install, migrations, repeat seed, checks, builds and Playwright against a disposable PostgreSQL service. No deploy token is configured. A [manual workflow run](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) uses repository variables API_ORIGIN, WEB_ORIGIN and DEMOMART_ORIGIN to package a seven-day site artifact named with the commit SHA. Download and inspect it before any separate deployment. Keep Vercel Git auto-deploy disabled. Render must use the same reviewed commit. Hosted CI and provider routing still need verification.
 
 ## Stop and rollback
 

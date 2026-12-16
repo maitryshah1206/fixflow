@@ -65,6 +65,6 @@
 
 ## Pending
 
-- [ ] After approval, run hosted CI, provision staging, verify final domains, then separately authorize publication and hackathon submission
+- [ ] Free-only deployment approved. Account sign-in, GitHub remote, hosted CI, provisioning and live demo verification remain pending. Hackathon submission is excluded.
 
 See [roadmap](ROADMAP.md) for the day-by-day plan.
